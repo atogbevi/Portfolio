@@ -1,78 +1,27 @@
 <script setup>
 import { Icon } from '@iconify/vue';
-import { projects as caseStudies } from '~/data/projects'
+import { projectsByWorld } from '~/data/projects'
+import { skillsByWorld } from '~/data/worlds'
 
 defineProps({
     active: Boolean,
 })
 
+const skills = skillsByWorld.data ?? []
+const source = projectsByWorld('data')
+const projects = source.map(project => ({
+    id: project.slug,
+    slug: project.slug,
+    name: project.title,
+    summary: project.summary,
+    stack: project.stack,
+    cover: `/${project.cover}`,
+    link: project.links.demo || '',
+}))
+
 function caseStudyFor(card) {
-    if (!card.slug) return null
-    return caseStudies.find(item => item.slug === card.slug) ?? null
+    return source.find(item => item.slug === card.slug) ?? null
 }
-
-const skills = [
-    {
-        id: 1,
-        name: 'Python',
-        icon: 'simple-icons:python',
-    },
-    {
-        id: 2,
-        name: 'Power BI',
-        icon: 'simple-icons:powerbi',
-    },
-    {
-        id: 3,
-        name: 'Excel',
-        icon: 'simple-icons:microsoftexcel',
-    },
-    {
-        id: 4,
-        name: 'SQL',
-        icon: 'simple-icons:mysql',
-    },
-    {
-        id: 5,
-        name: 'PostgreSQL',
-        icon: 'simple-icons:postgresql',
-    }
-
-]
-
-const projects = [
-    {
-        id: 1,
-        slug: 'economie-numerique-togo',
-        name: "Diagnostic de l'accès aux télécommunications et aux services numériques",
-        description: "Où l'accès aux services numériques manque-t-il au Togo ? Un diagnostic par préfecture et par canton, construit à partir de données ouvertes.",
-        summary: "Où l'accès aux services numériques manque-t-il au Togo ? Un diagnostic par préfecture et par canton, construit à partir de données ouvertes.",
-        stack: ['Python', 'Streamlit'],
-        cover: '/images/data_analysis/economie-numerique-tg/project4.png',
-        link: 'https://togo-diagnostic-acces-numerique.streamlit.app/',
-    },
-    {
-        id: 2,
-        slug: 'acces-electricite-togo',
-        name: 'Électricité, énergie propre et forêts au Togo',
-        description: "Le Togo veut électrifier ses campagnes d'ici 2030 sans épuiser ses forêts — un vrai casse-tête, puisque la plupart des ménages cuisinent encore au bois et au charbon. J'ai analysé six jeux de données publiques (accès à l'électricité, énergie des ménages, émissions polluantes, climat, forêts protégées) pour comprendre où se situent les vrais points de tension, et j'ai construit un outil interactif bilingue (français/anglais) pour explorer ces résultats. Une découverte marquante : ce n'est pas le secteur de l'énergie qui pollue le plus au Togo, mais l'agriculture et la déforestation — un constat qui change la façon de penser les priorités climatiques du pays.",
-        summary: "Le Togo veut électrifier ses campagnes d'ici 2030 sans épuiser ses forêts, puisque la plupart des ménages cuisinent au bois et au charbon.",
-        stack: ['Python', 'Streamlit'],
-        cover: '/images/data_analysis/project1.png',
-        link: 'https://energie-transition-ecologique-togo.streamlit.app/',
-    },
-
-    {
-        id: 3,
-        slug: 'acces-eau-potable-togo',
-        name: "Accès à l'eau potable au Togo",
-        description: "Combien de villages togolais manquent encore de points d'eau fiables, et où faut-il investir en priorité ? Pour répondre à cette question, j'ai croisé cinq sources de données publiques (infrastructures existantes, risques d'inondation, densité de population) afin de construire un outil interactif qui identifie, région par région, les zones les plus urgentes à équiper ou à entretenir. Le résultat : une carte claire des priorités d'investissement, utilisable par des décideurs pour orienter des financements vers les endroits qui en ont le plus besoin.",
-        summary: "Combien de villages togolais manquent encore de points d'eau fiables, et où faut-il investir en priorité ?",
-        stack: ['Python', 'Streamlit'],
-        cover: '/images/data_analysis/project2.png',
-        link: 'https://acces-eau-tg.streamlit.app/',
-    },
-]
 
 defineEmits(['close'])
 </script>

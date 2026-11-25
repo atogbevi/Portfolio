@@ -1,5 +1,7 @@
 <script setup>
     import { Icon } from '@iconify/vue';
+    import { projectsByWorld } from '~/data/projects'
+    import { archivedCardCopy } from '~/data/archived-card-copy'
 
     defineProps({
         active: Boolean,
@@ -7,56 +9,15 @@
 
     defineEmits(['close'])
 
-    const projects = [
-        {
-            id: 1,
-            title: 'Icy Kangaroo',
-            description: 'UI Design',
-            summary: 'UI Design',
-            image: '/images/designs/kangaroo.jpg',
-            link: 'https://www.figma.com/design/4Ie8e5F4hkRvzooPlaKzsc/Designs?node-id=424-201&t=KaE1FeRO5Q0YGTv5-1',
-        },
-        {
-            id: 2,
-            title: 'Carte de Mariage',
-            description: 'UI Design',
-            summary: 'UI Design',
-            image: '/images/designs/carte.jpg',
-            link: 'https://www.figma.com/design/n69XWHzsDuXaV7qIDPaLSj/Carte-de-Mariage?node-id=88-43&t=EwjdvDvmtgwpgWco-1',
-        },
-        {
-            id: 3,
-            title: 'Ustudi',
-            description: 'UI Design',
-            summary: 'UI Design',
-            image: '/images/designs/ustudi.jpg',
-            link: 'https://www.figma.com/design/vj24iYVuMENyka3H8KXuZO/USTUDI?node-id=7-616&t=LAQxweckwI3N65xy-1',
-        },
-        {
-            id: 4,
-            title: 'KIZO',
-            description: 'Media Post',
-            summary: 'Media Post',
-            image: '/images/designs/dsg1.jpg',
-            link: 'https://www.linkedin.com/feed/update/urn:li:activity:7399882110821519360',
-        },
-        {
-            id: 5,
-            title: 'Bot-Coin',
-            description: 'Sticker Design',
-            summary: 'Sticker Design',
-            image: '/images/designs/dsg2.jpg',
-            // link: '',
-        },
-        {
-            id: 6,
-            title: 'Shoppy',
-            description: 'Visuel publicitaire',
-            summary: 'Visuel publicitaire',
-            image: '/images/designs/dsg3.jpg',
-            link: 'https://canva.link/rqkg00l84p5tr9a',
-        },
-    ]
+    const projects = projectsByWorld('design').map(project => ({
+        id: project.slug,
+        title: project.title,
+        summary: project.summary,
+        image: `/${project.cover}`,
+        link: project.links.demo || '',
+    }))
+
+    const quote = archivedCardCopy.quote
 </script>
 
 <template>
@@ -112,10 +73,10 @@
                     <div class="mt-8 overflow-hidden bg-primaryText">
                         <div class="flex flex-col items-center justify-center px-12 py-20 text-center md:py-28">
                             <blockquote class="text-4xl font-light italic leading-tight text-white md:text-5xl lg:text-6xl">
-                                "Less is only more<br />when done right."
+                                {{ quote.text }}
                             </blockquote>
                             <p class="mt-8 text-sm font-medium uppercase tracking-[0.3em] text-white/90">
-                                Frank Chimero
+                                {{ quote.author }}
                             </p>
                         </div>
                     </div>
