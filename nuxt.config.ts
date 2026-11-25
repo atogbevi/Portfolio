@@ -23,7 +23,7 @@ export default defineNuxtConfig({
   },
   nitro: {
     prerender: {
-      routes: ['/', '/contact', '/projets', ...projects.map(project => `/projets/${project.slug}`)],
+      routes: ['/', '/contact', '/projets', '/a-propos', ...projects.map(project => `/projets/${project.slug}`)],
     },
   },
 })
