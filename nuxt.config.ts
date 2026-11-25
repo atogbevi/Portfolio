@@ -4,7 +4,12 @@ import { projects } from './app/data/projects'
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['~/assets/css/main.css'],
+  css: [
+    '@fontsource-variable/inter/opsz.css',
+    '@fontsource-variable/newsreader/opsz.css',
+    '@fontsource-variable/newsreader/opsz-italic.css',
+    '~/assets/css/main.css',
+  ],
   modules: ['@nuxtjs/tailwindcss', '@vercel/analytics'],
   components: [
     {

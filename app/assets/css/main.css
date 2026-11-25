@@ -1,47 +1,77 @@
-/* Polices du projet : Inter (texte) + Newsreader (titres, citations) */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,4..72,200..800;1,4..72,200..800&display=swap');
+/* Inter (texte) et Newsreader (titres), variables, axe opsz, auto-hébergées. */
 
-/* Texte courant → Inter (sans-serif) */
-body {
-  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-}
-
-/* Titres → Newsreader (serif) */
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Newsreader', ui-serif, Georgia, serif;
-}
-
-/* Citations → Newsreader */
-blockquote,
-cite,
-q {
-  font-family: 'Newsreader', ui-serif, Georgia, serif;
-}
-
-/* Variables de couleurs */
 :root {
-  --primaryText: #27272a;           /* texte principal (text-stone-800) */
-  --secondaryText: #71717a;        /* texte secondaire (text-stone-500) */
-  --background: #fafafa;           /* fond général (bg-stone-50) */
-  --cardBg: #ffffff;               /* fond des cartes (bg-white) */
-  --borderLight: #e5e5e5;          /* bordures fines (border-stone-200) */
-  --overlayDark: #18181b;          /* overlays sombres (bg-stone-900) */
-  --overlayText: #e4e4e7;          /* texte clair sur overlay (text-stone-200) */
-  --accentLight: #f5f5f4;          /* décorations claires */
-  --accentMedium: #a1a1aa;          /* éléments secondaires neutres */
-  --accentLightBlue: #36F8EB;
-  --accentDarkBlue: #20928B;
-  --surfaceDark: #0c0a09;
-  --inkOnDark: #fafafa;
-  --accentInk: #1a7771;            /* #36F8EB × 0.48, 5.13:1 sur #fafafa */
-  --borderStrong: #78716c;
-  --borderOnDark: #a8a29e;
-  --radius: 6px;
+  --canvas: #fafaf7;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --on-accent: #ffffff;
+  --surface-dark: #0c0a09;
+  --on-dark: #fafaf7;
+  --line: #e4e1da;
+  --line-dark: #44403c;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px rgb(28 25 23 / 0.06);
+  --shadow-md: 0 16px 40px rgb(28 25 23 / 0.12);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration: 300ms;
+  --duration-slow: 700ms;
+  --section-gap: clamp(4.5rem, 8vw, 8rem);
+  --focus: var(--accent);
 }
 
 html,
 body {
-  background-color: var(--background);
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+body {
+  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  font-optical-sizing: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Newsreader Variable', ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.surface-dark {
+  --focus: var(--on-dark);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 80;
+  transform: translateY(-120%);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.75rem 1.25rem;
+}
+
+.skip-link:focus {
+  transform: translateY(1rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -64,22 +94,3 @@ body {
     scroll-behavior: auto !important;
   }
 }
-
-/* @layer base {
-  :root {
-    --primary: #043EE7;
-    --primary-light: #22ACEC;
-    --secondary: #D6140B;
-    --black: #090914;
-    --gray-text: #18181B;
-    --gray-background: #EEEEEE;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: 'Montserrat', sans-serif;
-  }
-} */
