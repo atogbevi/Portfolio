@@ -73,8 +73,10 @@ useSeoMeta({
       <PageContainer>
         <SectionHeading kicker="Sélection" title="Projets en évidence" italic="évidence" />
         <ul class="mt-12 grid gap-12 md:grid-cols-2">
-          <li v-for="project in featuredProjects" :key="project.slug">
-            <ProjectCard :project="project" />
+          <li v-for="(project, index) in featuredProjects" :key="project.slug">
+            <Reveal :index="index">
+              <ProjectCard :project="project" shared-transition />
+            </Reveal>
           </li>
         </ul>
       </PageContainer>

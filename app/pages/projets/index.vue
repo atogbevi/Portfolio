@@ -63,11 +63,13 @@ const worldLabel = (slug: WorldSlug) => visibleWorlds.find(world => world.slug =
       </p>
 
       <div v-if="filtered.length" class="mt-8 border-b border-line">
-        <ProjectIndexRow
-          v-for="project in filtered"
+        <Reveal
+          v-for="(project, index) in filtered"
           :key="project.slug"
-          :project="project"
-        />
+          :index="index"
+        >
+          <ProjectIndexRow :project="project" />
+        </Reveal>
       </div>
       <p v-else class="mt-16 font-serif text-h3 font-light">
         Aucun projet dans cette sélection.

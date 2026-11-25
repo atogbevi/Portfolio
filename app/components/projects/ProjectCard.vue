@@ -5,14 +5,16 @@ import { hasCaseStudy } from '~/data/projects'
 const props = withDefaults(defineProps<{
   project: Project
   surface?: 'light' | 'dark'
+  sharedTransition?: boolean
 }>(), {
   surface: 'light',
+  sharedTransition: false,
 })
 
 const study = computed(() => hasCaseStudy(props.project))
 const demo = computed(() => props.project.links.demo || '')
 const kpi = computed(() => props.project.kpis[0] ?? null)
-const transitionName = computed(() => `project-${props.project.slug}`)
+const transitionName = computed(() => props.sharedTransition ? `project-${props.project.slug}` : 'none')
 </script>
 
 <template>

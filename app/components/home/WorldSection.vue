@@ -22,8 +22,10 @@ const proofProject = computed(() => props.projects.find(project => project.kpis.
       </p>
 
       <ul class="mt-12 grid gap-10 md:grid-cols-2 xl:grid-cols-3">
-        <li v-for="project in shown" :key="project.slug">
-          <ProjectCard :project="project" :surface="world.surface" />
+        <li v-for="(project, index) in shown" :key="project.slug">
+          <Reveal :index="index">
+            <ProjectCard :project="project" :surface="world.surface" />
+          </Reveal>
         </li>
       </ul>
 
