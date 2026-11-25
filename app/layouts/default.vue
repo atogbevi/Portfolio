@@ -1,16 +1,10 @@
-<script setup lang="ts">
-import { computed } from 'vue'
-
-const surface = useHeaderSurface()
-const showFooter = computed(() => surface.value === 'default')
-</script>
-
 <template>
-    <main class="bg-background">
-        <Header />
-        <div class="min-h-screen bg-background pt-20">
-            <NuxtPage />
-        </div>
-        <Footer v-if="showFooter" />
+  <div class="bg-canvas text-ink">
+    <a href="#contenu" class="skip-link font-sans text-sm font-medium">Aller au contenu</a>
+    <Header />
+    <main id="contenu" class="min-h-screen pt-24">
+      <slot />
     </main>
+    <Footer />
+  </div>
 </template>
