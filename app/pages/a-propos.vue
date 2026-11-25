@@ -4,16 +4,16 @@ import { skillsByWorld, visibleWorlds } from '~/data/worlds'
 import { publicAsset } from '~/utils/publicAsset'
 
 const cv = publicAsset(site.cvFile)
-const portrait = publicAsset('images/photo.png')
 
 const skillGroups = [
   { label: 'Développement web', items: skillsByWorld.web ?? [] },
   { label: 'Analyse de données', items: skillsByWorld.data ?? [] },
 ]
 
-useSeoMeta({
+usePageSeo({
   title: 'À propos — Angelica Togbevi',
   description: 'Angelica Togbevi, développeuse et créative. ALVA STUDIO est mon espace de création.',
+  image: 'images/photo.png',
 })
 </script>
 
@@ -35,15 +35,11 @@ useSeoMeta({
           <p>{{ site.availability }}.</p>
         </div>
         <figure class="overflow-hidden rounded-md">
-          <img
-            :src="portrait"
+          <AppPicture
+            src="images/photo.png"
             alt="Angelica Togbevi"
-            width="940"
-            height="1080"
-            class="aspect-[940/1080] w-full object-cover object-top"
-            loading="lazy"
-            decoding="async"
-          >
+            image-class="aspect-[940/1080] object-top"
+          />
         </figure>
       </div>
 

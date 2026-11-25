@@ -36,7 +36,7 @@ onMounted(() => {
               :style="{ width: `${bar.percent}%` }"
             />
           </span>
-          <span class="mt-2 block max-h-0 overflow-hidden font-sans text-sm leading-snug text-muted transition-[max-height] duration-base ease-standard group-hover:max-h-24 group-focus-visible:max-h-24">
+          <span class="mt-2 block max-h-0 overflow-hidden font-sans text-sm leading-snug text-muted transition-[max-height] duration ease-standard group-hover:max-h-24 group-focus-visible:max-h-24">
             {{ bar.label }}
           </span>
         </NuxtLink>

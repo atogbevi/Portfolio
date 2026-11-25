@@ -10,6 +10,9 @@ const title = computed(() =>
 useSeoMeta({
   title,
   description: 'Cette adresse ne correspond à aucune page du portfolio.',
+  ogTitle: title,
+  ogDescription: 'Cette adresse ne correspond à aucune page du portfolio.',
+  ogLocale: 'fr_FR',
 })
 </script>
 

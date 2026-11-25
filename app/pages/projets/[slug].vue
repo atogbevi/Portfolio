@@ -15,9 +15,10 @@ if (import.meta.server && !project.value) {
   if (event) setResponseStatus(event, 404)
 }
 
-useSeoMeta({
+usePageSeo({
   title: () => project.value?.title ?? 'Projet introuvable',
   description: () => project.value?.tagline ?? 'Ce projet est introuvable.',
+  image: () => project.value?.cover || 'images/photo.png',
 })
 
 const linkLabels = {

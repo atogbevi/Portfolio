@@ -23,6 +23,12 @@ export default defineNuxtConfig({
   ssr: true,
   app: {
     baseURL: '/Portfolio/',
+    head: {
+      htmlAttrs: { lang: 'fr' },
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/Portfolio/favicon.ico' },
+      ],
+    },
   },
   nitro: {
     prerender: {

@@ -7,6 +7,7 @@ const props = defineProps<{
   project: Project
 }>()
 
+const NuxtLink = resolveComponent('NuxtLink')
 const study = computed(() => hasCaseStudy(props.project))
 const demo = computed(() => props.project.links.demo || '')
 const world = computed(() => worlds.find(item => item.slug === props.project.world))
@@ -20,7 +21,7 @@ const transitionName = computed(() => `project-${props.project.slug}`)
         {{ world?.kicker }}
       </p>
       <component
-        :is="study ? 'NuxtLink' : demo ? 'a' : 'div'"
+        :is="study ? NuxtLink : demo ? 'a' : 'div'"
         :to="study ? `/projets/${project.slug}` : undefined"
         :href="!study && demo ? demo : undefined"
         :target="!study && demo ? '_blank' : undefined"
@@ -43,7 +44,7 @@ const transitionName = computed(() => `project-${props.project.slug}`)
 
     <div
       v-if="study || demo"
-      class="mt-6 overflow-hidden rounded-md lg:mt-0 lg:opacity-0 lg:transition-opacity lg:duration-base lg:ease-standard lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 motion-reduce:lg:opacity-100"
+      class="mt-6 overflow-hidden rounded-md lg:mt-0 lg:opacity-0 lg:transition-opacity lg:duration lg:ease-standard lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 motion-reduce:lg:opacity-100"
     >
       <AppPicture
         :src="project.cover"

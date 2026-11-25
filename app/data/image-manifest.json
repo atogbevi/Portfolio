@@ -1,0 +1,327 @@
+{
+  "images/photo.png": {
+    "width": 940,
+    "height": 1080,
+    "avif": [
+      {
+        "src": "images/opt/photo-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/photo-940.avif",
+        "width": 940
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/photo-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/photo-940.webp",
+        "width": 940
+      }
+    ],
+    "fallback": "images/opt/photo-940.webp"
+  },
+  "images/logo.png": {
+    "width": 106,
+    "height": 100,
+    "avif": [
+      {
+        "src": "images/opt/logo-106.avif",
+        "width": 106
+      },
+      {
+        "src": "images/opt/logo-106.avif",
+        "width": 106
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/logo-106.webp",
+        "width": 106
+      },
+      {
+        "src": "images/opt/logo-106.webp",
+        "width": 106
+      }
+    ],
+    "fallback": "images/opt/logo-106.webp"
+  },
+  "images/websites/project1.png": {
+    "width": 1872,
+    "height": 966,
+    "avif": [
+      {
+        "src": "images/opt/websites-project1-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/websites-project1-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/websites-project1-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/websites-project1-1600.webp",
+        "width": 1600
+      }
+    ],
+    "fallback": "images/opt/websites-project1-1600.webp"
+  },
+  "images/websites/project3.png": {
+    "width": 1897,
+    "height": 983,
+    "avif": [
+      {
+        "src": "images/opt/websites-project3-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/websites-project3-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/websites-project3-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/websites-project3-1600.webp",
+        "width": 1600
+      }
+    ],
+    "fallback": "images/opt/websites-project3-1600.webp"
+  },
+  "images/data_analysis/project1.png": {
+    "width": 1900,
+    "height": 999,
+    "avif": [
+      {
+        "src": "images/opt/data-analysis-project1-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/data-analysis-project1-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/data-analysis-project1-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/data-analysis-project1-1600.webp",
+        "width": 1600
+      }
+    ],
+    "fallback": "images/opt/data-analysis-project1-1600.webp"
+  },
+  "images/data_analysis/project2.png": {
+    "width": 1024,
+    "height": 768,
+    "avif": [
+      {
+        "src": "images/opt/data-analysis-project2-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/data-analysis-project2-1024.avif",
+        "width": 1024
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/data-analysis-project2-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/data-analysis-project2-1024.webp",
+        "width": 1024
+      }
+    ],
+    "fallback": "images/opt/data-analysis-project2-1024.webp"
+  },
+  "images/data_analysis/economie-numerique-tg/project4.png": {
+    "width": 1024,
+    "height": 768,
+    "avif": [
+      {
+        "src": "images/opt/data-analysis-economie-numerique-tg-project4-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/data-analysis-economie-numerique-tg-project4-1024.avif",
+        "width": 1024
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/data-analysis-economie-numerique-tg-project4-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/data-analysis-economie-numerique-tg-project4-1024.webp",
+        "width": 1024
+      }
+    ],
+    "fallback": "images/opt/data-analysis-economie-numerique-tg-project4-1024.webp"
+  },
+  "images/designs/kangaroo.jpg": {
+    "width": 1820,
+    "height": 1288,
+    "avif": [
+      {
+        "src": "images/opt/designs-kangaroo-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-kangaroo-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/designs-kangaroo-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-kangaroo-1600.webp",
+        "width": 1600
+      }
+    ],
+    "fallback": "images/opt/designs-kangaroo-1600.webp"
+  },
+  "images/designs/carte.jpg": {
+    "width": 2320,
+    "height": 1288,
+    "avif": [
+      {
+        "src": "images/opt/designs-carte-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-carte-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/designs-carte-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-carte-1600.webp",
+        "width": 1600
+      }
+    ],
+    "fallback": "images/opt/designs-carte-1600.webp"
+  },
+  "images/designs/ustudi.jpg": {
+    "width": 1373,
+    "height": 1021,
+    "avif": [
+      {
+        "src": "images/opt/designs-ustudi-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-ustudi-1373.avif",
+        "width": 1373
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/designs-ustudi-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-ustudi-1373.webp",
+        "width": 1373
+      }
+    ],
+    "fallback": "images/opt/designs-ustudi-1373.webp"
+  },
+  "images/designs/dsg1.jpg": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "images/opt/designs-dsg1-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-dsg1-1200.avif",
+        "width": 1200
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/designs-dsg1-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-dsg1-1200.webp",
+        "width": 1200
+      }
+    ],
+    "fallback": "images/opt/designs-dsg1-1200.webp"
+  },
+  "images/designs/dsg2.jpg": {
+    "width": 1200,
+    "height": 1200,
+    "avif": [
+      {
+        "src": "images/opt/designs-dsg2-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-dsg2-1200.avif",
+        "width": 1200
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/designs-dsg2-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-dsg2-1200.webp",
+        "width": 1200
+      }
+    ],
+    "fallback": "images/opt/designs-dsg2-1200.webp"
+  },
+  "images/designs/dsg3.jpg": {
+    "width": 1080,
+    "height": 1350,
+    "avif": [
+      {
+        "src": "images/opt/designs-dsg3-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-dsg3-1080.avif",
+        "width": 1080
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/designs-dsg3-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/designs-dsg3-1080.webp",
+        "width": 1080
+      }
+    ],
+    "fallback": "images/opt/designs-dsg3-1080.webp"
+  }
+}

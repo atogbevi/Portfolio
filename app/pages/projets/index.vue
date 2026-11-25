@@ -25,7 +25,7 @@ function hrefFor(id: string) {
   return id === 'tous' ? '/projets' : { path: '/projets', query: { monde: id } }
 }
 
-useSeoMeta({
+usePageSeo({
   title: 'Projets — Angelica Togbevi',
   description: 'Études de développement web, analyses de données et pièces de design graphique.',
 })

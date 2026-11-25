@@ -3,13 +3,11 @@ import { featuredProjects, proofItems } from '~/data/highlights'
 import { projectsByWorld } from '~/data/projects'
 import { site } from '~/data/site'
 import { visibleWorlds } from '~/data/worlds'
-import { publicAsset } from '~/utils/publicAsset'
 
-const portrait = publicAsset('images/photo.png')
-
-useSeoMeta({
+usePageSeo({
   title: 'Angelica Togbevi — ALVA STUDIO',
   description: 'Entre code et création. Je suis Angelica Togbevi, développeuse et créative.',
+  image: 'images/photo.png',
 })
 </script>
 
@@ -36,16 +34,12 @@ useSeoMeta({
           </div>
 
           <figure class="overflow-hidden rounded-md bg-line">
-            <img
-              :src="portrait"
+            <AppPicture
+              src="images/photo.png"
               alt="Angelica Togbevi"
-              width="940"
-              height="1080"
-              class="aspect-[940/1080] w-full object-cover object-top"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            >
+              priority
+              image-class="aspect-[940/1080] object-top"
+            />
           </figure>
         </div>
 

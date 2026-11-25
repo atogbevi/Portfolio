@@ -15,7 +15,7 @@ async function copyEmail() {
   }
 }
 
-useSeoMeta({
+usePageSeo({
   title: 'Contact — Angelica Togbevi',
   description: 'Écrire à Angelica Togbevi, ALVA STUDIO.',
 })

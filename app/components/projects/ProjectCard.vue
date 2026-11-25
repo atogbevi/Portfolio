@@ -11,6 +11,7 @@ const props = withDefaults(defineProps<{
   sharedTransition: false,
 })
 
+const NuxtLink = resolveComponent('NuxtLink')
 const study = computed(() => hasCaseStudy(props.project))
 const demo = computed(() => props.project.links.demo || '')
 const kpi = computed(() => props.project.kpis[0] ?? null)
@@ -23,7 +24,7 @@ const transitionName = computed(() => props.sharedTransition ? `project-${props.
     :class="surface === 'dark' ? 'text-onDark' : 'text-ink'"
   >
     <component
-      :is="study ? 'NuxtLink' : demo ? 'a' : 'div'"
+      :is="study ? NuxtLink : demo ? 'a' : 'div'"
       :to="study ? `/projets/${project.slug}` : undefined"
       :href="!study && demo ? demo : undefined"
       :target="!study && demo ? '_blank' : undefined"
@@ -61,7 +62,7 @@ const transitionName = computed(() => props.sharedTransition ? `project-${props.
       </div>
 
       <p v-if="study || demo" class="mt-4 font-sans text-sm font-medium">
-        <span class="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size] duration-base ease-standard group-hover:bg-[length:100%_1px]">
+        <span class="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size] duration ease-standard group-hover:bg-[length:100%_1px]">
           {{ study ? "Explorer l'étude" : 'Voir le projet' }}
         </span>
         <span v-if="!study && demo" class="sr-only"> (lien externe)</span>

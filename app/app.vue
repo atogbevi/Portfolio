@@ -1,10 +1,26 @@
 <script setup lang="ts">
-import { PANEL_DURATION_MS } from '~/composables/useServicePanel'
+import { site } from '~/data/site'
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: `${site.url}/`,
+  email: site.email,
+  telephone: site.phoneTel,
+  jobTitle: 'Développeuse et créative',
+  worksFor: {
+    '@type': 'Organization',
+    name: site.studio,
+  },
+  sameAs: site.socials.map(social => social.url),
+}
 
 useHead({
-  style: [
+  script: [
     {
-      innerHTML: `:root{--panel-duration:${PANEL_DURATION_MS}ms}`,
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify(person),
     },
   ],
 })
