@@ -1,126 +1,69 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { Icon } from '@iconify/vue'
-import { projects } from '~/data/projects'
-import { publicAsset } from '~/utils/publicAsset'
+import type { Project } from '~/data/projects'
+import { hasCaseStudy } from '~/data/projects'
 
 const props = withDefaults(defineProps<{
-  title: string
-  summary: string
-  cover: string
-  tone?: 'dark' | 'light'
-  stack?: string[]
-  demoUrl?: string
-  caseStudySlug?: string
+  project: Project
+  surface?: 'light' | 'dark'
 }>(), {
-  tone: 'dark',
-  stack: () => [],
+  surface: 'light',
 })
 
-const caseStudyPath = computed(() => {
-  const slug = props.caseStudySlug
-  if (!slug) return ''
-  const exists = projects.some(project => project.slug === slug)
-  return exists ? `/projets/${slug}` : ''
-})
-
-const coverSrc = computed(() => publicAsset(props.cover))
-
-const articleClass = computed(() =>
-  props.tone === 'light'
-    ? 'border-borderStrong bg-cardBg text-primaryText'
-    : 'border-borderOnDark bg-surfaceDark text-inkOnDark',
-)
-
-const frameClass = computed(() =>
-  props.tone === 'light' ? 'border-borderStrong' : 'border-borderOnDark',
-)
-
-const tagClass = computed(() =>
-  props.tone === 'light'
-    ? 'border-borderStrong text-primaryText'
-    : 'border-borderOnDark text-inkOnDark',
-)
-
-const demoClass = computed(() =>
-  props.tone === 'light'
-    ? 'bg-accentInk text-inkOnDark hover:bg-surfaceDark'
-    : 'bg-accentLightBlue text-surfaceDark hover:bg-accentInk hover:text-inkOnDark',
-)
-
-const studyClass = computed(() =>
-  props.tone === 'light'
-    ? 'border border-borderStrong text-primaryText hover:bg-surfaceDark hover:text-inkOnDark'
-    : 'border border-borderOnDark text-inkOnDark hover:bg-inkOnDark hover:text-surfaceDark',
-)
+const study = computed(() => hasCaseStudy(props.project))
+const demo = computed(() => props.project.links.demo || '')
+const kpi = computed(() => props.project.kpis[0] ?? null)
+const transitionName = computed(() => `project-${props.project.slug}`)
 </script>
 
 <template>
   <article
-    class="group relative rounded-2xl border p-5 sm:p-7 lg:p-8"
-    :class="articleClass">
+    class="group flex h-full flex-col"
+    :class="surface === 'dark' ? 'text-onDark' : 'text-ink'"
+  >
+    <component
+      :is="study ? 'NuxtLink' : demo ? 'a' : 'div'"
+      :to="study ? `/projets/${project.slug}` : undefined"
+      :href="!study && demo ? demo : undefined"
+      :target="!study && demo ? '_blank' : undefined"
+      :rel="!study && demo ? 'noopener noreferrer' : undefined"
+      class="flex h-full flex-col rounded-md"
+    >
+      <div class="overflow-hidden rounded-md bg-line/40" :class="surface === 'dark' ? 'bg-white/5' : 'bg-line/60'">
+        <AppPicture
+          :src="project.cover"
+          :alt="project.title"
+          class="aspect-[16/10] w-full transition-transform duration-slow ease-standard group-hover:scale-[1.03] motion-reduce:transform-none"
+          :style="{ 'view-transition-name': transitionName }"
+        />
+      </div>
 
-    <NuxtLink
-      v-if="caseStudyPath"
-      :to="caseStudyPath"
-      class="absolute inset-0 z-0 rounded-radius"
-      :aria-label="title"
-    />
-
-    <div class="relative z-10 flex flex-col gap-8 pointer-events-none lg:flex-row lg:items-center lg:gap-10">
-      <div class="flex min-w-0 flex-1 flex-col gap-6">
-        <div class="flex flex-col gap-4">
-          <h3
-            class="text-2xl font-light leading-tight lg:text-3xl hover:text-accentLightBlue "
-            :class="caseStudyPath ? 'underline-offset-8 group-hover:underline' : ''">
-            {{ title }}
+      <div class="mt-4 flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <p v-if="kpi" class="font-serif text-h3 font-light tabular-nums">
+            {{ kpi.value }}
+          </p>
+          <h3 class="mt-1 font-serif text-h3 font-light leading-tight">
+            {{ project.title }}
           </h3>
-          <p class="line-clamp-2 text-base leading-relaxed">{{ summary }}</p>
-          <ul v-if="stack.length" class="flex flex-wrap gap-2">
-            <li
-              v-for="item in stack"
-              :key="item"
-              class="rounded-full border px-3 py-1 text-xs tracking-wide"
-              :class="tagClass"
-            >
-              {{ item }}
-            </li>
-          </ul>
+          <p class="mt-2 line-clamp-2 font-sans text-sm leading-relaxed opacity-80">
+            {{ project.summary }}
+          </p>
         </div>
-
-        <div v-if="caseStudyPath || demoUrl" class="pointer-events-auto flex flex-wrap gap-3">
-          <NuxtLink
-            v-if="caseStudyPath"
-            :to="caseStudyPath"
-            class="relative z-20 inline-flex items-center rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            :class="studyClass"
-          >
-            Lire l'étude
-          </NuxtLink>
-          <a
-            v-if="demoUrl"
-            :href="demoUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="relative z-20 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            :class="demoClass"
-          >
-            Voir le projet
-            <Icon icon="mdi:arrow-top-right" class="size-4" />
-          </a>
-        </div>
+        <span
+          v-if="study || demo"
+          aria-hidden="true"
+          class="mt-1 inline-flex shrink-0 transition-transform duration-fast ease-standard group-hover:translate-x-1 motion-reduce:transform-none"
+        >
+          {{ study ? '→' : '↗' }}
+        </span>
       </div>
 
-      <div class="w-full shrink-0 lg:w-[42%] lg:max-w-md">
-        <div class="rounded-radius border p-2" :class="frameClass">
-          <img
-            :src="coverSrc"
-            :alt="caseStudyPath ? '' : title"
-            class="h-56 w-full rounded-radius sm:h-64 lg:h-72"
-            :class="tone === 'light' ? 'bg-accentLight object-contain' : 'object-cover object-top'"
-          />
-        </div>
-      </div>
-    </div>
+      <p v-if="study || demo" class="mt-4 font-sans text-sm font-medium">
+        <span class="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_1px] bg-[position:0_100%] bg-no-repeat transition-[background-size] duration-base ease-standard group-hover:bg-[length:100%_1px]">
+          {{ study ? "Explorer l'étude" : 'Voir le projet' }}
+        </span>
+        <span v-if="!study && demo" class="sr-only"> (lien externe)</span>
+      </p>
+    </component>
   </article>
 </template>
