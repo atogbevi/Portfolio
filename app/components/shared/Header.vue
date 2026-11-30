@@ -112,7 +112,7 @@ onUnmounted(() => {
       aria-modal="true"
       aria-label="Menu"
       class="fixed inset-0 z-50 flex flex-col bg-canvas px-6 py-6 text-ink"
-    >
+      >
       <div class="flex items-center justify-between">
         <NuxtLink to="/" class="font-sans text-xs font-medium tracking-[0.14em]" @click="open = false">
           ALVA STUDIO
@@ -126,15 +126,15 @@ onUnmounted(() => {
           v-for="link in links"
           :key="link.to"
           :to="link.to"
-          class="font-serif text-h1 font-light"
+          class="font-serif text-xl font-light md:text-2xl"
           @click="open = false"
         >
           {{ link.label }}
         </NuxtLink>
-        <NuxtLink to="/projets" class="font-serif text-h1 font-light" @click="open = false">
+        <NuxtLink to="/projets" class="font-serif text-xl font-light md:text-2xl" @click="open = false">
           Voir les projets
         </NuxtLink>
-        <NuxtLink to="/contact" class="font-serif text-h1 font-light italic" @click="open = false">
+        <NuxtLink to="/contact" class="font-serif text-xl font-light italic md:text-2xl" @click="open = false">
           Me contacter
         </NuxtLink>
       </nav>
