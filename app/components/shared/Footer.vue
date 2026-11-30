@@ -1,90 +1,50 @@
 <script setup lang="ts">
-import { useRoute } from 'vue-router'
-import { Icon } from '@iconify/vue';
+import { site } from '~/data/site'
+import { visibleWorlds } from '~/data/worlds'
 
-const route = useRoute()
-const { openService } = useServicePanel()
-
-async function goToService(id: number) {
-  // If we are not on home, navigate first
-  if (route.path !== '/') {
-    await navigateTo('/')
-  }
-  openService(id)
-}
-
-const socials = [
-  {
-    name: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/angelica-togbevi-042824268/',
-  },
-  {
-    name: 'Instagram',
-    url: 'https://www.instagram.com/ica_sylvana',
-  }
-]
+const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="relative z-50 border-t border-borderLight bg-background">
-    <div class="mx-auto max-w-6xl px-6 py-10 lg:px-10">
-      <div class="flex w-full flex-col items-start gap-12 py-6 md:gap-16 lg:flex-row lg:justify-between">
-        <!-- Left CTA -->
-        <div class="flex max-w-md flex-col">
-          <h6 class="font-['Newsreader'] text-3xl font-light leading-tight text-primaryText md:text-4xl lg:text-5xl">
-            Let&apos;s create
-            something <br/><span class="italic">timeless</span>
-            together.
-          </h6>
-
+  <footer class="border-t border-line text-ink">
+    <PageContainer class="py-section">
+      <div class="grid gap-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <div>
+          <h2 class="max-w-xl font-serif text-h2 font-light">
+            Créons quelque chose qui <span class="italic">dure</span>.
+          </h2>
           <a
-            href="mailto:atogbevi.wk@gmail.com"
-            class="group mt-10 inline-flex items-center justify-between gap-4 border-b border-borderLight pb-4 text-primaryText hover:underline"
+            :href="`mailto:${site.email}`"
+            class="mt-8 inline-flex max-w-full items-center gap-3 border-b border-line pb-3 font-sans text-body break-words hover:text-accentInk"
           >
-            <span class="truncate">atogbevi.wk@gmail.com</span>
-            <span class="inline-flex shrink-0 items-center transition-transform group-hover:translate-x-0.5">
-              →
-            </span>
+            <span class="break-words">{{ site.email }}</span>
+            <span aria-hidden="true">→</span>
           </a>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <Button to="/projets">Voir les projets</Button>
+            <Button to="/contact" variant="ghost">Me contacter</Button>
+          </div>
         </div>
 
-        <!-- Right columns (SITEMAP + SOCIALS) -->
-        <div class="flex items-start justify-end gap-16">
+        <div class="grid grid-cols-2 gap-8">
           <div>
-            <p class="text-xs font-medium uppercase tracking-[0.3em] text-primaryText">
-              Plan du site
-            </p>
-            <ul class="mt-6 space-y-3 text-sm text-primaryText">
-              <li>
-                <button type="button" class="transition-colors hover:underline" @click="goToService(1)">
-                  Développement Web
-                </button>
-              </li>
-              <li>
-                <button type="button" class="transition-colors hover:underline" @click="goToService(2)">
-                  Design Graphique
-                </button>
-              </li>
-              <li>
-                <button type="button" class="transition-colors hover:underline" @click="goToService(3)">
-                  Data Analyse
-                </button>
-              </li>
-              <li>
-                <button type="button" class="transition-colors hover:underline" @click="goToService(4)">
-                  Photographie
-                </button>
+            <p class="font-sans text-small font-medium uppercase text-muted">Plan du site</p>
+            <ul class="mt-4 space-y-3 font-sans text-sm">
+              <li><NuxtLink to="/projets" class="hover:underline">Projets</NuxtLink></li>
+              <li><NuxtLink to="/a-propos" class="hover:underline">À propos</NuxtLink></li>
+              <li><NuxtLink to="/contact" class="hover:underline">Contact</NuxtLink></li>
+              <li v-for="world in visibleWorlds" :key="world.slug">
+                <NuxtLink :to="`/projets?monde=${world.slug}`" class="hover:underline">
+                  {{ world.kicker }}
+                </NuxtLink>
               </li>
             </ul>
           </div>
-
           <div>
-            <p class="text-xs font-medium uppercase tracking-[0.3em] text-primaryText">
-              Réseaux
-            </p>
-            <ul class="mt-6 space-y-3 text-sm text-primaryText">
-              <li v-for="social in socials" :key="social.name">
-                <a :href="social.url" target="_blank" rel="noopener noreferrer">
+            <p class="font-sans text-small font-medium uppercase text-muted">Réseaux</p>
+            <ul class="mt-4 space-y-3 font-sans text-sm">
+              <li v-for="social in site.socials" :key="social.name">
+                <a :href="social.url" target="_blank" rel="noopener noreferrer" class="hover:underline">
                   {{ social.name }}
                 </a>
               </li>
@@ -93,15 +53,10 @@ const socials = [
         </div>
       </div>
 
-      <!-- Bottom line -->
-      <div class="mt-16 flex items-end justify-between gap-6 border-t border-borderLight pt-8">
-        <p class="text-sm text-primaryText">
-          © {{ new Date().getFullYear() }} Alva Studio. Independent.
-        </p>
-        <p class="inline-flex text-sm text-primaryText">
-          Made with Love and Precision.
-        </p>
+      <div class="mt-16 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6 font-sans text-sm text-muted">
+        <p>© {{ year }} {{ site.signature }}</p>
+        <p>{{ site.footerNote }}</p>
       </div>
-    </div>
+    </PageContainer>
   </footer>
 </template>

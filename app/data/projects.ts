@@ -1,3 +1,5 @@
+export type WorldSlug = "web" | "data" | "design" | "photo";
+
 export interface ProjectLink {
   demo?: string;
   code?: string;
@@ -28,9 +30,12 @@ export interface ProjectGalleryItem {
 
 export interface Project {
   slug: string;
-  serviceId: number;
+  world: WorldSlug;
   title: string;
+  /** Titre affiché sur l'ancienne carte, conservé quand il diffère de `title`. */
+  alternateTitle?: string;
   tagline: string;
+  summary: string;
   cover: string;
   date: string;
   role: string;
@@ -60,9 +65,12 @@ export const projects: Project[] = [
   // Atlas de l'économie numérique du Togo
   {
     slug: atlasSlug,
-    serviceId: 2,
+    world: "data",
     title: "Atlas de l'économie numérique du Togo",
+    alternateTitle:
+      "Diagnostic de l'accès aux télécommunications et aux services numériques",
     tagline: "Où l'accès aux services numériques manque-t-il au Togo ? Un diagnostic par préfecture et par canton, construit à partir de données ouvertes.",
+    summary: "Où l'accès aux services numériques manque-t-il au Togo ? Un diagnostic par préfecture et par canton, construit à partir de données ouvertes.",
     cover: filePath("data_analysis/economie-numerique-tg/project4.png"),
     date: "Septembre 2026",
     role: "Togo AI Lab · Data challenge Économie numérique (Défi 1) · Septembre 2026 · Projet individuel (données, dashboard, rapport)",
@@ -176,11 +184,13 @@ export const projects: Project[] = [
   // Électricité, énergie propre et forêts au Togo, un diagnostic croisé
   {
     slug: accesElectriciteSlug,
-    serviceId: 2,
+    world: "data",
     title:
       "Électricité, énergie propre et forêts au Togo, un diagnostic croisé",
     tagline:
       "Peut-on électrifier les campagnes togolaises sans faire reculer les forêts ?",
+    summary:
+      "Le Togo veut électrifier ses campagnes d'ici 2030 sans épuiser ses forêts, puisque la plupart des ménages cuisinent au bois et au charbon.",
     cover: filePath("data_analysis/project1.png"),
     date: "Août 2026",
     role: "Analyse des données, développement du tableau de bord, rédaction du rapport.",
@@ -193,7 +203,9 @@ export const projects: Project[] = [
       "Parquet",
       "GeoJSON",
     ],
-    links: {},
+    links: {
+      demo: "https://energie-transition-ecologique-togo.streamlit.app/",
+    },
     context: [
       "Le Togo veut garantir l'accès à l'électricité pour tous d'ici 2030. Les villes sont bien desservies, les campagnes beaucoup moins. En 2017, 89,4 % des ménages cuisinaient surtout au bois ou au charbon de bois, ce qui pèse sur les forêts.",
       "Ce projet répond à un défi du Togo AI Lab, qui propose régulièrement des défis d'analyse de données ouvertes (des données publiques, réutilisables librement). À partir de six jeux de données, je devais construire un tableau de bord interactif et proposer des pistes concrètes : électrifier les villages, développer les énergies propres, protéger les forêts.",
@@ -291,10 +303,12 @@ export const projects: Project[] = [
   // Diagnostic de l'accès à l'eau potable au Togo
   {
     slug: accesEauPotableSlug,
-    serviceId: 2,
+    world: "data",
     title: "Diagnostic de l'accès à l'eau potable au Togo",
     tagline:
       "Où faut-il agir en priorité pour que l'accès à l'eau potable tienne dans la durée au Togo ?",
+    summary:
+      "Combien de villages togolais manquent encore de points d'eau fiables, et où faut-il investir en priorité ?",
     cover: filePath("data_analysis/project2.png"),
     date: "Septembre 2026",
     role: "Traitement des données, dashboard, rapport.",
@@ -308,7 +322,9 @@ export const projects: Project[] = [
       "Parquet",
       "GeoJSON",
     ],
-    links: {},
+    links: {
+      demo: "https://acces-eau-tg.streamlit.app/",
+    },
     context: [
       "Le Togo AI Lab, structure togolaise spécialisée en data, organise un défi tous les 15 jours. Le principe est de construire un tableau de bord et des recommandations à partir de données nationales ouvertes. Ce défi portait sur l'eau potable : cartographier les points d'eau, suivre leur entretien et prioriser les futurs aménagements.",
       "J'ai croisé cinq sources. COSO est un projet d'infrastructures rurales au Nord-Togo (218 microprojets). TdE est l'organisme qui réalise des forages et châteaux d'eau (67 ouvrages). S'y ajoutent un indice de risque d'inondation (FRI) par canton, la population de 2010 et les ventes d'eau de 2018 à 2022. Un canton est une subdivision administrative.",
@@ -406,28 +422,27 @@ export const projects: Project[] = [
   // HealthMap— Cartographie des acteurs et infrastructures de santé au Togo
   {
     slug: healthMapSlug,
-    serviceId: 1,
+    world: "web",
     title:
       "HealthMap — Cartographie des acteurs et infrastructures de santé au Togo",
     tagline:
       "Comment rendre les données de santé au Togo plus faciles à explorer, comparer et comprendre ?",
+    summary:
+      "Rechercher et filtrer pharmacies, laboratoires et acteurs de la HealthTech, et explorer leur répartition par zone.",
     cover: filePath("websites/project3.png"),
     date: "",
     role: "Conception, développement web et traitement des données.",
     stack: [
-      "Nuxt 3",
-      "Vue.js",
+      "Nuxt 4",
       "Tailwind CSS",
       "Supabase",
       "PostgreSQL",
       "Python",
-      "Pandas",
-      "Jupyter",
-      "Google Colab",
       "Chart.js",
-      "Données géospatiales",
     ],
-    links: {},
+    links: {
+      demo: "https://health-map-tau.vercel.app/",
+    },
     context: [
       "HealthMap TG est une plateforme web que j'ai conçue pour explorer les acteurs et infrastructures liés à la santé au Togo. Le projet centralise notamment des données sur les pharmacies, les laboratoires et certains acteurs de la HealthTech, c'est-à-dire les entreprises et initiatives qui utilisent le numérique ou la technologie dans le domaine de la santé.",
       "Je suis partie d'un constat : les données disponibles sont dispersées et leur format n'est pas toujours directement exploitable. J'ai donc travaillé à la fois sur l'interface, la structuration des données, leur nettoyage et leur intégration dans une base de données géolocalisées.",
@@ -519,11 +534,14 @@ export const projects: Project[] = [
   // SUCU - Orientation universitaire intelligente
   {
     slug: sucuSlug,
-    serviceId: 1,
+    world: "web",
     title:
       "SUCU — Système Universitaire de Conseil et d’Orientation Intelligente",
+    alternateTitle: "Sucu - Orientation universitaire intelligente",
     tagline:
       "Comment aider chaque étudiant à trouver une voie qui lui correspond, tout en tenant compte des possibilités de formation disponibles localement ?",
+    summary:
+      "SUCU accompagne les étudiants dans le choix de leur parcours, avec des modèles psychométriques et un algorithme de recommandation.",
     cover: filePath("websites/project1.png"),
     date: "",
     role:
@@ -534,10 +552,10 @@ export const projects: Project[] = [
       "Python",
       "FastAPI",
       "MongoDB",
-      "Système de recommandation",
-      "Analyse psychométrique",
     ],
-    links: {},
+    links: {
+      demo: "https://sucu.onrender.com",
+    },
 
     context: [
       "SUCU est une plateforme numérique conçue dans le cadre de mon mémoire de fin de licence . Elle a été conçue pour accompagner les élèves et étudiants dans leurs choix d'orientation universitaire. Le projet est né d'une expérience personnelle : après l'obtention de mon baccalauréat, j'ai moi-même rencontré des difficultés à choisir un domaine d'études. Ayant des facilités et de l'intérêt dans plusieurs matières, les possibilités d'orientation étaient nombreuses et il m'était difficile d'identifier le parcours qui me correspondait réellement. J'ai souvent pensé que disposer d'un accompagnement structuré à cette étape m'aurait permis de gagner du temps, d'économiser de l'énergie et d'éviter une partie du stress lié à cette décision.",
@@ -657,4 +675,149 @@ export const projects: Project[] = [
     gallery: [],
   },
 
+  // Icy Kangaroo - UI Design
+  {
+    slug: "icy-kangaroo",
+    world: "design",
+    title: "Icy Kangaroo",
+    tagline: "UI Design",
+    summary: "UI Design",
+    cover: filePath("designs/kangaroo.jpg"),
+    date: "",
+    role: "UI Design",
+    stack: ["Figma"],
+    links: {
+      demo: "https://www.figma.com/design/4Ie8e5F4hkRvzooPlaKzsc/Designs?node-id=424-201&t=KaE1FeRO5Q0YGTv5-1",
+    },
+    context: [],
+    kpis: [],
+    steps: [],
+    challenges: [],
+    lessons: [],
+    limits: [],
+    next: [],
+    gallery: [],
+  },
+
+  // Carte de Mariage - UI Design
+  {
+    slug: "carte-de-mariage",
+    world: "design",
+    title: "Carte de Mariage",
+    tagline: "UI Design",
+    summary: "UI Design",
+    cover: filePath("designs/carte.jpg"),
+    date: "",
+    role: "UI Design",
+    stack: ["Figma"],
+    links: {
+      demo: "https://www.figma.com/design/n69XWHzsDuXaV7qIDPaLSj/Carte-de-Mariage?node-id=88-43&t=EwjdvDvmtgwpgWco-1",
+    },
+    context: [],
+    kpis: [],
+    steps: [],
+    challenges: [],
+    lessons: [],
+    limits: [],
+    next: [],
+    gallery: [],
+  },
+
+  // Ustudi - UI Design
+  {
+    slug: "ustudi",
+    world: "design",
+    title: "Ustudi",
+    tagline: "UI Design",
+    summary: "UI Design",
+    cover: filePath("designs/ustudi.jpg"),
+    date: "",
+    role: "UI Design",
+    stack: ["Figma"],
+    links: {
+      demo: "https://www.figma.com/design/vj24iYVuMENyka3H8KXuZO/USTUDI?node-id=7-616&t=LAQxweckwI3N65xy-1",
+    },
+    context: [],
+    kpis: [],
+    steps: [],
+    challenges: [],
+    lessons: [],
+    limits: [],
+    next: [],
+    gallery: [],
+  },
+
+  // Kizo - Media Post
+  {
+    slug: "kizo",
+    world: "design",
+    title: "KIZO",
+    tagline: "Media Post",
+    summary: "Media Post",
+    cover: filePath("designs/dsg1.jpg"),
+    date: "",
+    role: "Media Post",
+    stack: ["Figma", "Canva"],
+    links: {
+      demo: "https://www.linkedin.com/feed/update/urn:li:activity:7399882110821519360",
+    },
+    context: [],
+    kpis: [],
+    steps: [],
+    challenges: [],
+    lessons: [],
+    limits: [],
+    next: [],
+    gallery: [],
+  },
+
+  // Bot-Coin - Sticker Design
+  {
+    slug: "bot-coin",
+    world: "design",
+    title: "Bot-Coin",
+    tagline: "Sticker Design",
+    summary: "Sticker Design",
+    cover: filePath("designs/dsg2.jpg"),
+    date: "",
+    role: "Sticker Design",
+    stack: ["Figma"],
+    links: {},
+    context: [],
+    kpis: [],
+    steps: [],
+    challenges: [],
+    lessons: [],
+    limits: [],
+    next: [],
+    gallery: [],
+  },
+
+  // Shoppy - Visuel publicitaire
+  {
+    slug: "shoppy",
+    world: "design",
+    title: "Shoppy",
+    tagline: "Visuel publicitaire",
+    summary: "Visuel publicitaire",
+    cover: filePath("designs/dsg3.jpg"),
+    date: "",
+    role: "Visuel publicitaire",
+    stack: ["Canva"],
+    links: {
+      demo: "https://canva.link/rqkg00l84p5tr9a",
+    },
+    context: [],
+    kpis: [],
+    steps: [],
+    challenges: [],
+    lessons: [],
+    limits: [],
+    next: [],
+    gallery: [],
+  },
 ];
+
+export function hasCaseStudy(project: Project) {
+  return project.context.length > 0;
+}

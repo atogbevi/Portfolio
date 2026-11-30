@@ -1,122 +1,107 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, watch } from 'vue'
+import { projects } from '~/data/projects'
+import { site } from '~/data/site'
 
-import WebServices from '~/components/WebServices.vue'
-import DataServices from '~/components/DataServices.vue'
-import DesignServices from '~/components/DesignServices.vue'
-import PhotoServices from '~/components/PhotoServices.vue'
-
-/* ======================
-   SERVICES CONFIG
-====================== */
-const services = [
-  {
-    id: 1,
-    title: 'Développement Web',
-    description: 'Création de sites web et d’applications modernes, rapides et sur mesure.',
-    icon: 'mdi:code',
-    cover: '/images/cover1.jpg',
-    component: WebServices,
-  },
-  {
-    id: 2,
-    title: 'Analyse de données',
-    description: 'Analyse de données et aide à la décision.',
-    icon: 'mdi:chart-box',
-    cover: '/images/cover4.jpg',
-    component: DataServices,
-  },
-  {
-    id: 3,
-    title: 'Design Graphique',
-    description: 'Nous concevons des identités visuelles et des supports de marque.',
-    icon: 'mdi:palette',
-    cover: '/images/cover2.jpg',
-    component: DesignServices,
-  },
-
-  // Service de photographie désactivé pour le moment
-  // {
-  //   id: 4,
-  //   title: 'Photographie',
-  //   description: 'Nous capturons des instants et créons des histoires visuelles.',
-  //   icon: 'mdi:camera',
-  //   cover: '/images/cover3.jpg',
-  //   component: PhotoServices,
-  // },
+const featuredSlugs = [
+  'economie-numerique-togo',
+  'health-map',
+  'sucu',
+  'acces-electricite-togo',
 ]
 
-/* ======================
-   STATE
-====================== */
-const { activeService, serviceOpen, openService, closeService } = useServicePanel()
-
-const headerSurface = useHeaderSurface()
-
-/* ======================
-   COMPUTED
-====================== */
-const currentServiceComponent = computed(() => {
-  const service = services.find(s => s.id === activeService.value)
-  return service?.component || null
+const featuredProjects = featuredSlugs.flatMap((slug) => {
+  const project = projects.find(item => item.slug === slug)
+  return project ? [project] : []
 })
 
-/* ======================
-   SIDE EFFECTS
-====================== */
-watch(serviceOpen, async (open) => {
-  if (!import.meta.client) return
-  document.body.style.overflow = open ? 'hidden' : ''
-  if (!open) return
-  await nextTick()
-  const dialog = document.querySelector<HTMLElement>('[role="dialog"]')
-  const close = dialog?.querySelector<HTMLElement>('[data-panel-close]')
-  ;(close ?? dialog)?.focus()
+usePageSeo({
+  title: 'Angelica Togbevi — ALVA STUDIO',
+  description: 'Entre code et création. Je suis Angelica Togbevi, développeuse et créative.',
+  image: 'images/photo.png',
 })
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key !== 'Escape' || !serviceOpen.value) return
-  if (event.defaultPrevented || document.querySelector('dialog[open]')) return
-  event.preventDefault()
-  closeService()
-}
-
-onMounted(() => window.addEventListener('keydown', onKeydown))
-onUnmounted(() => window.removeEventListener('keydown', onKeydown))
-
-function syncHeaderSurface() {
-  if (!serviceOpen.value || activeService.value === null) {
-    headerSurface.value = 'default'
-    return
-  }
-  if (activeService.value === 1) headerSurface.value = 'web'
-  else if (activeService.value === 2) headerSurface.value = 'design'
-  else if (activeService.value === 3) headerSurface.value = 'data'
-  else if (activeService.value === 4) headerSurface.value = 'photo'
-}
-
-watch([serviceOpen, activeService], syncHeaderSurface, { immediate: true })
 </script>
 
 <template>
-  <div class="bg-background">
+  <div>
+    <section class="pb-10 pt-8  xl:px-20">
+      <PageContainer>
+        <div class="grid items-end gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+          <div>
+            <p class="font-sans text-small font-medium uppercase text-muted">
+              {{ site.availability }}
+            </p>
+            <h1 class="mt-4 font-serif text-display font-light text-ink">
+              Artisanat <span class="italic">digital</span>
+            </h1>
+            <p class="mt-6 max-w-xl font-sans text-body text-ink">
+              pensé avec intention. Entre code et création. Je suis Angelica Togbevi, développeuse et créative. J’explore la rencontre entre design, code et image pour créer des expériences digitales sensibles et efficaces.
+              <span class="font-medium">ALVA STUDIO</span> est mon espace de création.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <Button to="/projets">Voir les projets</Button>
+              <Button to="/contact" variant="ghost">Me contacter</Button>
+            </div>
+          </div>
 
-    <div :inert="serviceOpen ? true : undefined">
-      <HeroSection :inactive="serviceOpen" />
-      <ServiceHub
-        :services="services"
-        :inactive="serviceOpen"
-        @open="openService"
-      />
-    </div>
+          <figure class="overflow-hidden rounded-md max-h-[500px]">
+            <AppPicture
+              src="images/photo.png"
+              alt="Angelica Togbevi"
+              priority
+              image-class="aspect-[940/1080] object-top"
+            />
+          </figure>
+        </div>
 
-    <!-- ACTIVE SERVICE -->
-    <component
-      v-if="currentServiceComponent"
-      :is="currentServiceComponent"
-      :active="serviceOpen"
-      @close="closeService"
-    />
+        <div class="mt-12 lg:mt-16">
+          <KpiViz />
+        </div>
+      </PageContainer>
+    </section>
 
+    <section class="py-section mx-auto xl:px-20">
+      <PageContainer>
+        <SectionHeading
+          kicker="Sélection"
+          title="Projets en évidence"
+          italic="évidence"
+        />
+        <div class="theme-dark selection-ground mx-auto mt-10 overflow-hidden rounded-md px-3 py-6 sm:px-5">
+          <ul class="grid gap-8 md:grid-cols-2">
+            <li v-for="(project, index) in featuredProjects" :key="project.slug">
+              <Reveal :index="index">
+                <ProjectIndexRow :project="project" />
+              </Reveal>
+            </li>
+          </ul>
+        </div>
+      </PageContainer>
+    </section>
+
+    <TestimonialList />
+
+    <section class="py-section xl:px-20">
+      <PageContainer class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <div>
+          <SectionHeading kicker="À propos" title="Un studio personnel" italic="personnel" />
+          <p class="mt-6 max-w-xl font-sans text-body text-ink">
+            Je suis Angelica Togbevi, développeuse et créative. ALVA STUDIO est mon espace de création, un studio personnel où chaque projet est pensé avec intention, à la recherche d’un équilibre entre esthétique, performance et sens.
+          </p>
+          <div class="mt-8">
+            <Button to="/a-propos" variant="ghost">Lire la suite</Button>
+          </div>
+        </div>
+        <div class="rounded-md border border-line p-8">
+          <p class="font-sans text-small font-medium uppercase text-muted">{{ site.availability }}</p>
+          <p class="mt-4 font-serif text-h3 font-light">
+            Créons quelque chose <span class="italic">ensemble</span>.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <Button to="/projets">Voir les projets</Button>
+            <Button to="/contact">Me contacter</Button>
+          </div>
+        </div>
+      </PageContainer>
+    </section>
   </div>
 </template>

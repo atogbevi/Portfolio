@@ -1,64 +1,83 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
-import { Icon } from '@iconify/vue';
+import { site } from '~/data/site'
 
-const headerSurface = useHeaderSurface();
+const copied = ref(false)
+const copyError = ref(false)
 
-onMounted(() => {
-  headerSurface.value = 'default';
-});
+async function copyEmail() {
+  copyError.value = false
+  try {
+    await navigator.clipboard.writeText(site.email)
+    copied.value = true
+  } catch {
+    copied.value = false
+    copyError.value = true
+  }
+}
+
+usePageSeo({
+  title: 'Contact — Angelica Togbevi',
+  description: 'Écrire à Angelica Togbevi, ALVA STUDIO.',
+})
 </script>
 
 <template>
-  <div class="min-h-screen bg-background px-6 pb-20 pt-12 lg:px-16 lg:pt-16">
-    <div class="mx-auto w-full max-w-4xl">
-      <p class="mb-6 text-xs font-medium uppercase tracking-[0.28em] text-secondaryText">
-        Contact
-      </p>
-
-      <h1 class="mb-16 font-['Newsreader'] text-4xl font-light leading-tight text-primaryText md:text-5xl lg:text-6xl">
-        Créons quelque chose <span class="italic">ensemble.</span>
+  <article class="pb-section pt-8 xl:px-20">
+    <PageContainer class="max-w-4xl">
+      <p class="font-sans text-small font-medium uppercase text-muted">Contact</p>
+      <h1 class="mt-4 font-serif text-h1 font-light">
+        Créons quelque chose <span class="italic">ensemble</span>.
       </h1>
 
-      <!-- Email -->
-      <a
-        href="mailto:atogbevi.wk@gmail.com"
-        class="flex items-center justify-between gap-6 border-t border-borderLight py-8 transition-colors hover:bg-stone-50/80"
-      >
-        <div class="min-w-0 flex-1">
-          <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-primaryText">
-            Email
-          </p>
-          <p class="text-2xl font-extralight text-primaryText md:text-3xl lg:text-4xl">
-            atogbevi.wk@gmail.com
-          </p>
-        </div>
-        <Icon
-          icon="mdi:arrow-top-right"
-          class="size-7 shrink-0 text-primaryText"
-          aria-hidden="true"
-        />
-      </a>
-
-      <!-- Phone -->
-      <div class="flex items-center justify-between gap-6 border-t border-b border-borderLight py-8">
-        <div class="min-w-0 flex-1">
-          <p class="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-secondaryText">
-            Téléphone
-          </p>
-          <a
-            href="tel:+22891601237"
-            class="block text-2xl font-extralight text-primaryText transition-colors hover:text-secondaryText md:text-3xl lg:text-4xl"
+      <div class="mt-12 border-t border-line">
+        <div class="flex flex-col gap-6 border-b border-line py-8 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0">
+            <p class="font-sans text-small font-medium uppercase text-muted">Email</p>
+            <a :href="`mailto:${site.email}`" class="mt-2 block break-words font-serif text-h3 font-light">
+              {{ site.email }}
+            </a>
+          </div>
+          <button
+            type="button"
+            class="rounded-full border border-line px-4 py-2 font-sans text-sm hover:border-ink"
+            @click="copyEmail"
           >
-            +228 91 60 12 37
+            {{ copied ? 'Copié' : 'Copier' }}
+          </button>
+        </div>
+        <p v-if="copyError" class="pt-3 font-sans text-sm text-muted" role="status">
+          La copie automatique est indisponible. L’adresse reste sélectionnable ci-dessus.
+        </p>
+
+        <div class="border-b border-line py-8">
+          <p class="font-sans text-small font-medium uppercase text-muted">Téléphone</p>
+          <a :href="`tel:${site.phoneTel}`" class="mt-2 block font-serif text-h3 font-light break-words">
+            {{ site.phoneDisplay }}
           </a>
         </div>
-        <Icon
-          icon="mdi:phone-outline"
-          class="size-7 shrink-0 text-primaryText opacity-70"
-          aria-hidden="true"
-        />
+
+        <div class="border-b border-line py-8">
+          <p class="font-sans text-small font-medium uppercase text-muted">WhatsApp</p>
+          <a
+            :href="site.whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-2 inline-flex items-center gap-2 font-serif text-h3 font-light hover:underline"
+          >
+            Écrire sur WhatsApp
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
-    </div>
-  </div>
+
+      <div class="mt-section">
+        <WorkFaq />
+      </div>
+
+      <div class="mt-section flex flex-wrap gap-3">
+        <Button to="/projets">Voir les projets</Button>
+        <Button :href="`mailto:${site.email}`" variant="ghost">Me contacter</Button>
+      </div>
+    </PageContainer>
+  </article>
 </template>

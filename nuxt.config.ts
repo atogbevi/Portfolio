@@ -4,7 +4,15 @@ import { projects } from './app/data/projects'
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  css: ['~/assets/css/main.css'],
+  experimental: {
+    viewTransition: true,
+  },
+  css: [
+    '@fontsource-variable/inter/opsz.css',
+    '@fontsource-variable/newsreader/opsz.css',
+    '@fontsource-variable/newsreader/opsz-italic.css',
+    '~/assets/css/main.css',
+  ],
   modules: ['@nuxtjs/tailwindcss', '@vercel/analytics'],
   components: [
     {
@@ -15,10 +23,16 @@ export default defineNuxtConfig({
   ssr: true,
   app: {
     baseURL: '/Portfolio/',
+    head: {
+      htmlAttrs: { lang: 'fr' },
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/Portfolio/favicon.ico' },
+      ],
+    },
   },
   nitro: {
     prerender: {
-      routes: ['/', '/contact', ...projects.map(project => `/projets/${project.slug}`)],
+      routes: ['/', '/contact', '/projets', '/a-propos', ...projects.map(project => `/projets/${project.slug}`)],
     },
   },
 })

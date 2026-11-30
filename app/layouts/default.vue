@@ -1,16 +1,21 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+const route = useRoute()
+const isDark = computed(() => route.meta.theme === 'dark')
 
-const surface = useHeaderSurface()
-const showFooter = computed(() => surface.value === 'default')
+useHead({
+  htmlAttrs: {
+    class: computed(() => isDark.value ? 'theme-dark' : 'theme-paper'),
+  },
+})
 </script>
 
 <template>
-    <main class="bg-background">
-        <Header />
-        <div class="min-h-screen bg-background pt-20">
-            <NuxtPage />
-        </div>
-        <Footer v-if="showFooter" />
+  <div class="min-h-screen bg-canvas text-ink" :class="isDark ? 'theme-dark' : 'theme-paper'">
+    <a href="#contenu" class="skip-link font-sans text-sm font-medium">Aller au contenu</a>
+    <Header />
+    <main id="contenu" class="min-h-screen pt-24">
+      <slot />
     </main>
+    <Footer />
+  </div>
 </template>

@@ -1,2 +1,4 @@
 User-Agent: *
 Disallow:
+
+Sitemap: https://atogbevi.github.io/Portfolio/sitemap.xml

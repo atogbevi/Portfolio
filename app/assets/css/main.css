@@ -1,52 +1,121 @@
-/* Polices du projet : Inter (texte) + Newsreader (titres, citations) */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,4..72,200..800;1,4..72,200..800&display=swap');
+/* Inter (texte) et Newsreader (titres), variables, axe opsz, auto-hébergées. */
 
-/* Texte courant → Inter (sans-serif) */
-body {
-  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-}
-
-/* Titres → Newsreader (serif) */
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Newsreader', ui-serif, Georgia, serif;
-}
-
-/* Citations → Newsreader */
-blockquote,
-cite,
-q {
-  font-family: 'Newsreader', ui-serif, Georgia, serif;
-}
-
-/* Variables de couleurs */
 :root {
-  --primaryText: #27272a;           /* texte principal (text-stone-800) */
-  --secondaryText: #71717a;        /* texte secondaire (text-stone-500) */
-  --background: #fafafa;           /* fond général (bg-stone-50) */
-  --cardBg: #ffffff;               /* fond des cartes (bg-white) */
-  --borderLight: #e5e5e5;          /* bordures fines (border-stone-200) */
-  --overlayDark: #18181b;          /* overlays sombres (bg-stone-900) */
-  --overlayText: #e4e4e7;          /* texte clair sur overlay (text-stone-200) */
-  --accentLight: #f5f5f4;          /* décorations claires */
-  --accentMedium: #a1a1aa;          /* éléments secondaires neutres */
-  --accentLightBlue: #36F8EB;
-  --accentDarkBlue: #20928B;
-  --surfaceDark: #0c0a09;
-  --inkOnDark: #fafafa;
-  --accentInk: #1a7771;            /* #36F8EB × 0.48, 5.13:1 sur #fafafa */
-  --borderStrong: #78716c;
-  --borderOnDark: #a8a29e;
-  --radius: 6px;
+  --canvas: #FBF8F8;
+  --ink: #1c1614;
+  --muted: #5e514c;
+  --accent: #f5c0c0;
+  --accent-hover: #e7a9a9;
+  --accent-text: #8f3d3d;
+  --on-accent: #1c1614;
+  --surface-dark: #141110;
+  --on-dark: #f3ebe3;
+  --line: #d4cbbd;
+  --line-dark: #4a403c;
+  --radius-sm: 6px;
+  --radius-md: 16px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px rgb(28 22 20 / 0.06);
+  --shadow-md: 0 16px 40px rgb(28 22 20 / 0.14);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration: 300ms;
+  --duration-slow: 700ms;
+  --section-gap: clamp(4.5rem, 8vw, 8rem);
+  --focus: var(--accent-text);
 }
 
 html,
 body {
-  background-color: var(--background);
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+body {
+  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  font-optical-sizing: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Newsreader Variable', ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.theme-dark {
+  --canvas: #0b0a09;
+  --ink: #f3ebe3;
+  --muted: #9c8b84;
+  --line: #3a322e;
+  --accent-text: #f5c0c0;
+  --focus: #f5c0c0;
+  --surface-dark: #1a1614;
+}
+
+html.theme-paper body,
+.theme-paper {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.28'/></svg>");
+  background-size: 220px 220px;
+  background-blend-mode: multiply;
+}
+
+.selection-ground {
+  background-color: #120e10;
+  background-image:
+    radial-gradient(ellipse 120% 46% at 50% 0%, rgb(245 192 192 / 0.92) 0%, rgb(245 192 192 / 0.28) 46%, transparent 72%),
+    linear-gradient(180deg, #6a4548 0%, #2a1a1d 34%, #120e10 100%);
+}
+
+.surface-dark {
+  --ink: var(--on-dark);
+  --muted: #9c8b84;
+  --accent-text: #f5c0c0;
+  --focus: #f5c0c0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  z-index: 80;
+  transform: translateY(-120%);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.75rem 1.25rem;
+}
+
+.skip-link:focus {
+  transform: translateY(1rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  .reveal {
+    transition:
+      opacity var(--duration-slow) var(--ease),
+      transform var(--duration-slow) var(--ease);
+  }
+
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(0.75rem);
   }
 }
 
@@ -63,23 +132,16 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  .reveal,
+  .reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
-
-/* @layer base {
-  :root {
-    --primary: #043EE7;
-    --primary-light: #22ACEC;
-    --secondary: #D6140B;
-    --black: #090914;
-    --gray-text: #18181B;
-    --gray-background: #EEEEEE;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: 'Montserrat', sans-serif;
-  }
-} */
