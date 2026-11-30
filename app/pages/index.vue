@@ -1,8 +1,18 @@
 <script setup lang="ts">
-import { featuredProjects, proofItems } from '~/data/highlights'
-import { projectsByWorld } from '~/data/projects'
+import { projects } from '~/data/projects'
 import { site } from '~/data/site'
-import { visibleWorlds } from '~/data/worlds'
+
+const featuredSlugs = [
+  'economie-numerique-togo',
+  'health-map',
+  'sucu',
+  'acces-electricite-togo',
+]
+
+const featuredProjects = featuredSlugs.flatMap((slug) => {
+  const project = projects.find(item => item.slug === slug)
+  return project ? [project] : []
+})
 
 usePageSeo({
   title: 'Angelica Togbevi — ALVA STUDIO',
@@ -13,7 +23,7 @@ usePageSeo({
 
 <template>
   <div>
-    <section class="pb-section pt-8">
+    <section class="pb-10 pt-8">
       <PageContainer>
         <div class="grid items-end gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <div>
@@ -46,20 +56,6 @@ usePageSeo({
         <div class="mt-12 lg:mt-16">
           <KpiViz />
         </div>
-      </PageContainer>
-    </section>
-
-    <section class="border-y border-line py-10" aria-label="Chiffres clés">
-      <PageContainer>
-        <ul class="grid gap-8 md:grid-cols-3">
-          <li v-for="item in proofItems" :key="item.project.slug">
-            <p class="font-serif text-h2 font-light tabular-nums text-ink">{{ item.kpi.value }}</p>
-            <p class="mt-2 font-sans text-sm leading-relaxed text-muted">{{ item.kpi.label }}</p>
-            <NuxtLink :to="`/projets/${item.project.slug}`" class="mt-3 inline-block font-sans text-sm hover:underline">
-              {{ item.project.title }}
-            </NuxtLink>
-          </li>
-        </ul>
       </PageContainer>
     </section>
 
