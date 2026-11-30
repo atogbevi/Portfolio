@@ -72,16 +72,6 @@ html.theme-paper body,
   background-blend-mode: multiply;
 }
 
-.surface-light {
-  --canvas: #FBF8F8;
-  --ink: #1c1614;
-  --muted: #5e514c;
-  --line: #d4cbbd;
-  --accent-text: #8f3d3d;
-  --focus: #8f3d3d;
-  color: var(--ink);
-}
-
 .selection-ground {
   background-color: #120e10;
   background-image:
@@ -94,10 +84,6 @@ html.theme-paper body,
   --muted: #9c8b84;
   --accent-text: #f5c0c0;
   --focus: #f5c0c0;
-}
-
-.surface-accent {
-  --focus: var(--on-accent);
 }
 
 .skip-link {

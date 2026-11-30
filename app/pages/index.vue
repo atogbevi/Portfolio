@@ -78,13 +78,6 @@ usePageSeo({
       </PageContainer>
     </section>
 
-    <!-- <WorldSection
-      v-for="world in visibleWorlds"
-      :key="world.slug"
-      :world="world"
-      :projects="projectsByWorld(world.slug)"
-    /> -->
-
     <TestimonialList />
 
     <section class="py-section xl:px-20">

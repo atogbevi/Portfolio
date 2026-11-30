@@ -30,7 +30,6 @@ export interface ProjectGalleryItem {
 
 export interface Project {
   slug: string;
-  serviceId: number;
   world: WorldSlug;
   title: string;
   /** Titre affiché sur l'ancienne carte, conservé quand il diffère de `title`. */
@@ -66,7 +65,6 @@ export const projects: Project[] = [
   // Atlas de l'économie numérique du Togo
   {
     slug: atlasSlug,
-    serviceId: 2,
     world: "data",
     title: "Atlas de l'économie numérique du Togo",
     alternateTitle:
@@ -186,7 +184,6 @@ export const projects: Project[] = [
   // Électricité, énergie propre et forêts au Togo, un diagnostic croisé
   {
     slug: accesElectriciteSlug,
-    serviceId: 2,
     world: "data",
     title:
       "Électricité, énergie propre et forêts au Togo, un diagnostic croisé",
@@ -306,7 +303,6 @@ export const projects: Project[] = [
   // Diagnostic de l'accès à l'eau potable au Togo
   {
     slug: accesEauPotableSlug,
-    serviceId: 2,
     world: "data",
     title: "Diagnostic de l'accès à l'eau potable au Togo",
     tagline:
@@ -426,7 +422,6 @@ export const projects: Project[] = [
   // HealthMap— Cartographie des acteurs et infrastructures de santé au Togo
   {
     slug: healthMapSlug,
-    serviceId: 1,
     world: "web",
     title:
       "HealthMap — Cartographie des acteurs et infrastructures de santé au Togo",
@@ -539,7 +534,6 @@ export const projects: Project[] = [
   // SUCU - Orientation universitaire intelligente
   {
     slug: sucuSlug,
-    serviceId: 1,
     world: "web",
     title:
       "SUCU — Système Universitaire de Conseil et d’Orientation Intelligente",
@@ -684,7 +678,6 @@ export const projects: Project[] = [
   // Icy Kangaroo - UI Design
   {
     slug: "icy-kangaroo",
-    serviceId: 3,
     world: "design",
     title: "Icy Kangaroo",
     tagline: "UI Design",
@@ -709,7 +702,6 @@ export const projects: Project[] = [
   // Carte de Mariage - UI Design
   {
     slug: "carte-de-mariage",
-    serviceId: 3,
     world: "design",
     title: "Carte de Mariage",
     tagline: "UI Design",
@@ -734,7 +726,6 @@ export const projects: Project[] = [
   // Ustudi - UI Design
   {
     slug: "ustudi",
-    serviceId: 3,
     world: "design",
     title: "Ustudi",
     tagline: "UI Design",
@@ -759,7 +750,6 @@ export const projects: Project[] = [
   // Kizo - Media Post
   {
     slug: "kizo",
-    serviceId: 3,
     world: "design",
     title: "KIZO",
     tagline: "Media Post",
@@ -784,7 +774,6 @@ export const projects: Project[] = [
   // Bot-Coin - Sticker Design
   {
     slug: "bot-coin",
-    serviceId: 3,
     world: "design",
     title: "Bot-Coin",
     tagline: "Sticker Design",
@@ -807,7 +796,6 @@ export const projects: Project[] = [
   // Shoppy - Visuel publicitaire
   {
     slug: "shoppy",
-    serviceId: 3,
     world: "design",
     title: "Shoppy",
     tagline: "Visuel publicitaire",
@@ -832,8 +820,4 @@ export const projects: Project[] = [
 
 export function hasCaseStudy(project: Project) {
   return project.context.length > 0;
-}
-
-export function projectsByWorld(world: WorldSlug) {
-  return projects.filter(project => project.world === world);
 }
