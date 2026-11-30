@@ -22,7 +22,7 @@ usePageSeo({
 </script>
 
 <template>
-  <article class="pb-section pt-8">
+  <article class="pb-section pt-8 xl:px-20">
     <PageContainer class="max-w-4xl">
       <p class="font-sans text-small font-medium uppercase text-muted">Contact</p>
       <h1 class="mt-4 font-serif text-h1 font-light">

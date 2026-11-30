@@ -29,7 +29,7 @@ export const worlds: World[] = [
     surface: 'dark',
     visible: true,
     summary:
-      'Je conçois des environnements digitaux où la technique sert l’expérience. Mon approche repose sur des bases solides, des performances optimisées et une attention particulière aux détails. Chaque projet est pensé comme une architecture : claire, structurée, évolutive. J’utilise des technologies modernes pour créer des interfaces fluides, intuitives et durables. Pas de complexité inutile — uniquement l’essentiel, bien exécuté.',
+      'Je conçois des environnements digitaux où la technique sert l’expérience. Mon approche repose sur des bases solides, des performances optimisées et une attention particulière aux détails. Chaque projet est pensé comme une architecture : claire, structurée, évolutive. J’utilise des technologies modernes pour créer des interfaces fluides, intuitives et durables. Pas de complexité inutile mais uniquement l’essentiel, bien exécuté.',
   },
   {
     id: 'data',
@@ -83,5 +83,10 @@ export const skillsByWorld: Partial<Record<WorldSlug, Skill[]>> = {
     { id: 3, name: 'Excel', icon: 'simple-icons:microsoftexcel' },
     { id: 4, name: 'SQL', icon: 'simple-icons:mysql' },
     { id: 5, name: 'PostgreSQL', icon: 'simple-icons:postgresql' },
+  ],
+  design: [
+    { id: 1, name: 'Figma', icon: 'simple-icons:figma' },
+    { id: 2, name: 'Canva', icon: 'simple-icons:canva' },
+    { id: 3, name: 'Adobe Photoshop', icon: 'simple-icons:adobephotoshop' },
   ],
 }

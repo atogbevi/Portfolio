@@ -36,7 +36,7 @@ const worldLabel = (slug: WorldSlug) => visibleWorlds.find(world => world.slug =
 </script>
 
 <template>
-  <section class="pb-section pt-8 lg:px-20">
+  <section class="pb-section pt-8 xl:px-20">
     <PageContainer>
       <p class="font-sans text-small font-medium uppercase text-muted">Index</p>
       <h1 class="mt-4 max-w-4xl font-serif text-h1 font-light">

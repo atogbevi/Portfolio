@@ -8,37 +8,41 @@ const cv = publicAsset(site.cvFile)
 const skillGroups = [
   { label: 'Développement web', items: skillsByWorld.web ?? [] },
   { label: 'Analyse de données', items: skillsByWorld.data ?? [] },
+  { label: 'Design', items: skillsByWorld.design ?? [] },
 ]
 
 usePageSeo({
   title: 'À propos — Angelica Togbevi',
   description: 'Angelica Togbevi, développeuse et créative. ALVA STUDIO est mon espace de création.',
-  image: 'images/photo.png',
+  image: 'images/photo2.png',
 })
 </script>
 
 <template>
-  <article class="pb-section pt-8">
+  <article class="pb-section pt-8 xl:px-20">
     <PageContainer>
-      <p class="font-sans text-small font-medium uppercase text-muted">{{ site.signature }}</p>
-      <h1 class="mt-4 max-w-4xl font-serif text-h1 font-light">
-        Développeuse et <span class="italic">créative</span>
-      </h1>
       <div class="mt-10 grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)]">
+
         <div class="max-w-2xl space-y-5 font-sans text-body leading-relaxed">
+          <p class="font-sans text-small font-medium uppercase text-muted">{{ site.signature }}</p>
+          <h1 class="mt-4 max-w-4xl font-serif text-h1 font-light">
+            Développeuse et <span class="italic">créative</span>
+          </h1>
           <p>
-            Entre code et création. Je suis Angelica Togbevi, développeuse et créative. J’explore la rencontre entre design, code et image pour créer des expériences digitales sensibles et efficaces.
+            Entre code et création. Je suis Angelica Togbevi, développeuse et créative. J’explore la rencontre entre
+            design, code et image pour créer des expériences digitales sensibles et efficaces.
           </p>
           <p>
-            <span class="font-medium">ALVA STUDIO</span> est mon espace de création. Un studio personnel où chaque projet est pensé avec intention, à la recherche d’un équilibre entre esthétique, performance et sens.
+            <span class="font-medium">ALVA STUDIO</span> est mon espace de création. Un studio personnel où chaque
+            projet est pensé avec intention, à la recherche d’un équilibre entre esthétique, performance et sens.
           </p>
           <p>{{ site.availability }}.</p>
         </div>
-        <figure class="overflow-hidden rounded-md">
+        <figure class="h-60 overflow-hidden rounded-md lg:h-96">
           <AppPicture
-            src="images/photo.png"
+            src="images/photo2.png"
             alt="Angelica Togbevi"
-            image-class="aspect-[940/1080] object-top"
+            image-class="object-top"
           />
         </figure>
       </div>
@@ -56,7 +60,7 @@ usePageSeo({
 
       <section class="mt-section">
         <SectionHeading title="Compétences déjà en jeu" italic="jeu" />
-        <div class="mt-10 grid gap-10 md:grid-cols-2">
+        <div class="mt-10 grid gap-10 md:grid-cols-3">
           <div v-for="group in skillGroups" :key="group.label">
             <h2 class="font-serif text-h3 font-light">{{ group.label }}</h2>
             <ul class="mt-4 flex flex-wrap gap-3">
@@ -71,10 +75,9 @@ usePageSeo({
       <section class="mt-section max-w-3xl">
         <SectionHeading title="Manière de travailler" italic="travailler" />
         <ul class="mt-6 space-y-4 font-sans text-body leading-relaxed">
-          <li>Pas de complexité inutile — uniquement l’essentiel, bien exécuté.</li>
+          <li>Pas de complexité inutile mais uniquement l’essentiel, bien exécuté.</li>
           <li>Chaque projet est pensé comme une architecture : claire, structurée, évolutive.</li>
           <li>Typographie, composition, rythme : chaque élément a un rôle précis.</li>
-          <li>De l’ETL à la visualisation, je travaille sur des données réelles pour construire des outils d’aide à la décision.</li>
         </ul>
       </section>
 

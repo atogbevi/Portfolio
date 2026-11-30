@@ -23,7 +23,7 @@ usePageSeo({
 
 <template>
   <div>
-    <section class="pb-10 pt-8">
+    <section class="pb-10 pt-8  xl:px-20">
       <PageContainer>
         <div class="grid items-end gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <div>
@@ -59,7 +59,7 @@ usePageSeo({
       </PageContainer>
     </section>
 
-    <section class="py-section mx-auto lg:w-4/5">
+    <section class="py-section mx-auto xl:px-20">
       <PageContainer>
         <SectionHeading
           kicker="Sélection"
@@ -87,7 +87,7 @@ usePageSeo({
 
     <TestimonialList />
 
-    <section class="py-section">
+    <section class="py-section xl:px-20">
       <PageContainer class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
         <div>
           <SectionHeading kicker="À propos" title="Un studio personnel" italic="personnel" />

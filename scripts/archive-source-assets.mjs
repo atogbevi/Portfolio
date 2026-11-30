@@ -10,6 +10,7 @@ const moves = [
   'images/cover3.jpg',
   'images/cover4.jpg',
   'images/photo.png',
+  'images/photo2.png',
   'images/websites/project1.jpg',
   'images/websites/project1.png',
   'images/websites/project2.jpg',

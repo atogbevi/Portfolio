@@ -10,6 +10,7 @@ const logo = publicAsset('images/logo.png')
 const cv = publicAsset(site.cvFile)
 
 const links = [
+  { to: '/', label: 'Accueil' },
   { to: '/projets', label: 'Projets' },
   { to: '/a-propos', label: 'À propos' },
   { to: '/contact', label: 'Contact' },

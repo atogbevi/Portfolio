@@ -97,7 +97,7 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
 </script>
 
 <template>
-  <article v-if="project" class="pb-section">
+  <article v-if="project" class="pb-section xl:px-20">
     <div class="fixed inset-x-0 top-0 z-[60] h-0.5 bg-line" aria-hidden="true">
       <div class="h-full origin-left bg-accent" :style="{ transform: `scaleX(${progress})` }" />
     </div>

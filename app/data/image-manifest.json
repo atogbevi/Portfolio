@@ -323,5 +323,30 @@
       }
     ],
     "fallback": "images/opt/designs-dsg3-1080.webp"
+  },
+  "images/photo2.png": {
+    "width": 1024,
+    "height": 1024,
+    "avif": [
+      {
+        "src": "images/opt/photo2-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/photo2-1024.avif",
+        "width": 1024
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/photo2-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/photo2-1024.webp",
+        "width": 1024
+      }
+    ],
+    "fallback": "images/opt/photo2-1024.webp"
   }
 }

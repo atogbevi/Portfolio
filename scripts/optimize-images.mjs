@@ -5,6 +5,7 @@ import sharp from 'sharp'
 const root = process.cwd()
 const sources = [
   'images/photo.png',
+  'images/photo2.png',
   'images/logo.png',
   'images/websites/project1.png',
   'images/websites/project3.png',
