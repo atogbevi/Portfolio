@@ -438,17 +438,12 @@ export const projects: Project[] = [
     date: "",
     role: "Conception, développement web et traitement des données.",
     stack: [
-      "Nuxt 3",
-      "Vue.js",
+      "Nuxt 4",
       "Tailwind CSS",
       "Supabase",
       "PostgreSQL",
       "Python",
-      "Pandas",
-      "Jupyter",
-      "Google Colab",
       "Chart.js",
-      "Données géospatiales",
     ],
     links: {
       demo: "https://health-map-tau.vercel.app/",
@@ -563,8 +558,6 @@ export const projects: Project[] = [
       "Python",
       "FastAPI",
       "MongoDB",
-      "Système de recommandation",
-      "Analyse psychométrique",
     ],
     links: {
       demo: "https://sucu.onrender.com",
@@ -688,6 +681,7 @@ export const projects: Project[] = [
     gallery: [],
   },
 
+  // Icy Kangaroo - UI Design
   {
     slug: "icy-kangaroo",
     serviceId: 3,
@@ -698,7 +692,7 @@ export const projects: Project[] = [
     cover: filePath("designs/kangaroo.jpg"),
     date: "",
     role: "UI Design",
-    stack: [],
+    stack: ["Figma"],
     links: {
       demo: "https://www.figma.com/design/4Ie8e5F4hkRvzooPlaKzsc/Designs?node-id=424-201&t=KaE1FeRO5Q0YGTv5-1",
     },
@@ -711,6 +705,8 @@ export const projects: Project[] = [
     next: [],
     gallery: [],
   },
+
+  // Carte de Mariage - UI Design
   {
     slug: "carte-de-mariage",
     serviceId: 3,
@@ -721,7 +717,7 @@ export const projects: Project[] = [
     cover: filePath("designs/carte.jpg"),
     date: "",
     role: "UI Design",
-    stack: [],
+    stack: ["Figma"],
     links: {
       demo: "https://www.figma.com/design/n69XWHzsDuXaV7qIDPaLSj/Carte-de-Mariage?node-id=88-43&t=EwjdvDvmtgwpgWco-1",
     },
@@ -734,6 +730,8 @@ export const projects: Project[] = [
     next: [],
     gallery: [],
   },
+
+  // Ustudi - UI Design
   {
     slug: "ustudi",
     serviceId: 3,
@@ -744,7 +742,7 @@ export const projects: Project[] = [
     cover: filePath("designs/ustudi.jpg"),
     date: "",
     role: "UI Design",
-    stack: [],
+    stack: ["Figma"],
     links: {
       demo: "https://www.figma.com/design/vj24iYVuMENyka3H8KXuZO/USTUDI?node-id=7-616&t=LAQxweckwI3N65xy-1",
     },
@@ -757,6 +755,8 @@ export const projects: Project[] = [
     next: [],
     gallery: [],
   },
+
+  // Kizo - Media Post
   {
     slug: "kizo",
     serviceId: 3,
@@ -767,7 +767,7 @@ export const projects: Project[] = [
     cover: filePath("designs/dsg1.jpg"),
     date: "",
     role: "Media Post",
-    stack: [],
+    stack: ["Figma", "Canva"],
     links: {
       demo: "https://www.linkedin.com/feed/update/urn:li:activity:7399882110821519360",
     },
@@ -780,6 +780,8 @@ export const projects: Project[] = [
     next: [],
     gallery: [],
   },
+
+  // Bot-Coin - Sticker Design
   {
     slug: "bot-coin",
     serviceId: 3,
@@ -790,7 +792,7 @@ export const projects: Project[] = [
     cover: filePath("designs/dsg2.jpg"),
     date: "",
     role: "Sticker Design",
-    stack: [],
+    stack: ["Figma"],
     links: {},
     context: [],
     kpis: [],
@@ -801,6 +803,8 @@ export const projects: Project[] = [
     next: [],
     gallery: [],
   },
+
+  // Shoppy - Visuel publicitaire
   {
     slug: "shoppy",
     serviceId: 3,
@@ -811,7 +815,7 @@ export const projects: Project[] = [
     cover: filePath("designs/dsg3.jpg"),
     date: "",
     role: "Visuel publicitaire",
-    stack: [],
+    stack: ["Canva"],
     links: {
       demo: "https://canva.link/rqkg00l84p5tr9a",
     },

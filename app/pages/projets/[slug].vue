@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { hasCaseStudy, projects } from '~/data/projects'
 
+definePageMeta({ theme: 'dark' })
+
 const route = useRoute()
 
 const slug = computed(() => {
@@ -213,7 +215,7 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
           </section>
 
           <section v-if="project.challenges.length" id="defis" class="mt-section scroll-mt-28">
-            <div class="rounded-md bg-surfaceDark px-5 py-10 text-onDark sm:px-8">
+            <div class="surface-dark rounded-md bg-surfaceDark px-5 py-10 text-onDark sm:px-8">
               <h2 class="font-serif text-h2 font-light">Problèmes et <span class="italic">solutions</span></h2>
               <div class="mt-6">
                 <article

@@ -6,7 +6,7 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="border-t border-line bg-canvas text-ink">
+  <footer class="border-t border-line text-ink">
     <PageContainer class="py-section">
       <div class="grid gap-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <div>
@@ -15,7 +15,7 @@ const year = new Date().getFullYear()
           </h2>
           <a
             :href="`mailto:${site.email}`"
-            class="mt-8 inline-flex max-w-full items-center gap-3 border-b border-line pb-3 font-sans text-body break-words hover:text-accent"
+            class="mt-8 inline-flex max-w-full items-center gap-3 border-b border-line pb-3 font-sans text-body break-words hover:text-accentInk"
           >
             <span class="break-words">{{ site.email }}</span>
             <span aria-hidden="true">→</span>

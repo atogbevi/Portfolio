@@ -83,7 +83,7 @@ onUnmounted(() => {
         <a
           :href="cv"
           :download="site.cvDownloadName"
-          class="rounded-full px-3 py-2 font-sans text-sm font-medium text-ink hover:text-accent"
+          class="rounded-full px-3 py-2 font-sans text-sm font-medium text-ink hover:text-accentInk"
           aria-label="Télécharger le CV (PDF)"
         >
           CV

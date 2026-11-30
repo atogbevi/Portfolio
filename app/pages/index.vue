@@ -33,7 +33,7 @@ usePageSeo({
             </div>
           </div>
 
-          <figure class="overflow-hidden rounded-md bg-line">
+          <figure class="overflow-hidden rounded-md max-h-[500px]">
             <AppPicture
               src="images/photo.png"
               alt="Angelica Togbevi"
@@ -63,25 +63,31 @@ usePageSeo({
       </PageContainer>
     </section>
 
-    <section class="py-section">
+    <section class="py-section mx-auto lg:w-4/5">
       <PageContainer>
-        <SectionHeading kicker="Sélection" title="Projets en évidence" italic="évidence" />
-        <ul class="mt-12 grid gap-12 md:grid-cols-2">
-          <li v-for="(project, index) in featuredProjects" :key="project.slug">
-            <Reveal :index="index">
-              <ProjectCard :project="project" shared-transition />
-            </Reveal>
-          </li>
-        </ul>
+        <SectionHeading
+          kicker="Sélection"
+          title="Projets en évidence"
+          italic="évidence"
+        />
+        <div class="theme-dark selection-ground mx-auto mt-10 overflow-hidden rounded-md px-3 py-6 sm:px-5">
+          <ul class="grid gap-8 md:grid-cols-2">
+            <li v-for="(project, index) in featuredProjects" :key="project.slug">
+              <Reveal :index="index">
+                <ProjectIndexRow :project="project" />
+              </Reveal>
+            </li>
+          </ul>
+        </div>
       </PageContainer>
     </section>
 
-    <WorldSection
+    <!-- <WorldSection
       v-for="world in visibleWorlds"
       :key="world.slug"
       :world="world"
       :projects="projectsByWorld(world.slug)"
-    />
+    /> -->
 
     <TestimonialList />
 

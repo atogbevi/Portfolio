@@ -7,7 +7,7 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <div :class="surface === 'dark' ? 'surface-dark bg-surfaceDark text-onDark' : 'bg-canvas text-ink'">
+  <div :class="surface === 'dark' ? 'surface-dark bg-surfaceDark text-onDark' : 'surface-light bg-canvas text-ink'">
     <slot />
   </div>
 </template>

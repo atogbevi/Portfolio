@@ -2,6 +2,8 @@
 import { hasCaseStudy, projects, type WorldSlug } from '~/data/projects'
 import { visibleWorlds } from '~/data/worlds'
 
+definePageMeta({ theme: 'dark' })
+
 const route = useRoute()
 
 const filters = [
@@ -34,14 +36,14 @@ const worldLabel = (slug: WorldSlug) => visibleWorlds.find(world => world.slug =
 </script>
 
 <template>
-  <section class="pb-section pt-8">
+  <section class="pb-section pt-8 px-20">
     <PageContainer>
       <p class="font-sans text-small font-medium uppercase text-muted">Index</p>
       <h1 class="mt-4 max-w-4xl font-serif text-h1 font-light">
         Les projets, <span class="italic">un</span> par un
       </h1>
       <p class="mt-6 max-w-2xl font-sans text-body text-muted">
-        {{ projects.filter(hasCaseStudy).length }} études détaillées, et les pièces de design qui n’ont pas de fiche.
+        {{ projects.filter(hasCaseStudy).length }} études détaillées, et les pièces de design.
       </p>
 
       <div class="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filtrer par monde">
@@ -62,15 +64,13 @@ const worldLabel = (slug: WorldSlug) => visibleWorlds.find(world => world.slug =
         {{ filtered.length }} projet{{ filtered.length > 1 ? 's' : '' }} — {{ worldLabel(active) }}
       </p>
 
-      <div v-if="filtered.length" class="mt-8 border-b border-line">
-        <Reveal
-          v-for="(project, index) in filtered"
-          :key="project.slug"
-          :index="index"
-        >
-          <ProjectIndexRow :project="project" />
-        </Reveal>
-      </div>
+      <ul v-if="filtered.length" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <li v-for="(project, index) in filtered" :key="project.slug" class="min-w-0">
+          <Reveal class="h-full" :index="index">
+            <ProjectIndexRow :project="project" />
+          </Reveal>
+        </li>
+      </ul>
       <p v-else class="mt-16 font-serif text-h3 font-light">
         Aucun projet dans cette sélection.
       </p>

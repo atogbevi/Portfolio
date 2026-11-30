@@ -9,6 +9,7 @@ export default {
         muted: 'var(--muted)',
         accent: 'var(--accent)',
         accentHover: 'var(--accent-hover)',
+        accentInk: 'var(--accent-text)',
         onAccent: 'var(--on-accent)',
         surfaceDark: 'var(--surface-dark)',
         onDark: 'var(--on-dark)',

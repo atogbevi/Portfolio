@@ -6,9 +6,11 @@ const props = withDefaults(defineProps<{
   project: Project
   surface?: 'light' | 'dark'
   sharedTransition?: boolean
+  compact?: boolean
 }>(), {
   surface: 'light',
   sharedTransition: false,
+  compact: false,
 })
 
 const NuxtLink = resolveComponent('NuxtLink')
@@ -31,24 +33,25 @@ const transitionName = computed(() => props.sharedTransition ? `project-${props.
       :rel="!study && demo ? 'noopener noreferrer' : undefined"
       class="flex h-full flex-col rounded-md"
     >
-      <div class="overflow-hidden rounded-md bg-line/40" :class="surface === 'dark' ? 'bg-white/5' : 'bg-line/60'">
+      <div class="overflow-hidden rounded-md bg-line/40" :class="surface === 'dark' ? 'bg-white/10' : 'bg-line/60'">
         <AppPicture
           :src="project.cover"
           :alt="project.title"
-          class="aspect-[16/10] w-full transition-transform duration-slow ease-standard group-hover:scale-[1.03] motion-reduce:transform-none"
+          class="w-full transition-transform duration-slow ease-standard group-hover:scale-[1.03] motion-reduce:transform-none"
+          :class="compact ? 'aspect-[16/9] max-h-56' : 'aspect-[16/10]'"
           :style="{ 'view-transition-name': transitionName }"
         />
       </div>
 
-      <div class="mt-4 flex items-start justify-between gap-4">
+      <div class="flex items-start justify-between gap-4" :class="compact ? 'mt-3' : 'mt-4'">
         <div class="min-w-0">
-          <p v-if="kpi" class="font-serif text-h3 font-light tabular-nums">
+          <p v-if="kpi" class="font-serif font-light tabular-nums" :class="compact ? 'text-body' : 'text-h3'">
             {{ kpi.value }}
           </p>
-          <h3 class="mt-1 font-serif text-h3 font-light leading-tight">
+          <h3 class="mt-1 font-serif font-light leading-tight" :class="compact ? 'text-body' : 'text-h3'">
             {{ project.title }}
           </h3>
-          <p class="mt-2 line-clamp-2 font-sans text-sm leading-relaxed opacity-80">
+          <p class="mt-2 font-sans text-sm leading-relaxed" :class="compact ? 'line-clamp-1' : 'line-clamp-2 opacity-80'">
             {{ project.summary }}
           </p>
         </div>

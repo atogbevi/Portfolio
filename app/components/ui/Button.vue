@@ -19,7 +19,7 @@ const classes = computed(() => [
   props.size === 'sm' ? 'px-3.5 py-1.5 text-sm' : 'px-5 py-2.5 text-sm',
   props.variant === 'primary'
     ? 'bg-accent text-onAccent hover:bg-accentHover'
-    : 'border border-current bg-transparent hover:border-accent hover:text-accent',
+    : 'border border-current bg-transparent hover:border-accentInk hover:text-accentInk',
 ])
 </script>
 

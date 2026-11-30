@@ -1,57 +1,64 @@
 <script setup lang="ts">
-import type { Project } from '~/data/projects'
+import type { Project, WorldSlug } from '~/data/projects'
 import { hasCaseStudy } from '~/data/projects'
-import { worlds } from '~/data/worlds'
 
 const props = defineProps<{
   project: Project
 }>()
 
+const labels: Record<WorldSlug, string> = {
+  web: 'Web',
+  data: 'Data',
+  design: 'Design',
+  photo: 'Photo',
+}
+
 const NuxtLink = resolveComponent('NuxtLink')
 const study = computed(() => hasCaseStudy(props.project))
 const demo = computed(() => props.project.links.demo || '')
-const world = computed(() => worlds.find(item => item.slug === props.project.world))
+const year = computed(() => props.project.date.match(/\d{4}/)?.[0] ?? '')
 const transitionName = computed(() => `project-${props.project.slug}`)
 </script>
 
 <template>
-  <article class="group border-t border-line py-8 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center lg:gap-10">
-    <div class="min-w-0">
-      <p class="font-sans text-small font-medium uppercase text-muted">
-        {{ world?.kicker }}
-      </p>
-      <component
-        :is="study ? NuxtLink : demo ? 'a' : 'div'"
-        :to="study ? `/projets/${project.slug}` : undefined"
-        :href="!study && demo ? demo : undefined"
-        :target="!study && demo ? '_blank' : undefined"
-        :rel="!study && demo ? 'noopener noreferrer' : undefined"
-        class="mt-3 block rounded-sm"
-      >
-        <h2 class="font-serif text-h2 font-light text-ink">
+  <article class="flex h-full">
+    <component
+      :is="study ? NuxtLink : demo ? 'a' : 'div'"
+      :to="study ? `/projets/${project.slug}` : undefined"
+      :href="!study && demo ? demo : undefined"
+      :target="!study && demo ? '_blank' : undefined"
+      :rel="!study && demo ? 'noopener noreferrer' : undefined"
+      class="group relative flex h-full w-full flex-col rounded-md p-2"
+    >
+      <span
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 rounded-md bg-accent opacity-0 transition-opacity duration ease-standard group-hover:opacity-40 group-focus-visible:opacity-40 motion-reduce:transition-none"
+      />
+
+      <div class="relative aspect-[16/10] overflow-hidden rounded-md border border-line">
+        <AppPicture
+          :src="project.cover"
+          :alt="project.title"
+          class="absolute inset-0"
+          :style="{ 'view-transition-name': transitionName }"
+        />
+        <p class="absolute bottom-3 right-3 bg-black px-2 py-1 font-sans text-[0.65rem] font-medium uppercase tracking-[0.14em] text-onDark">
+          {{ labels[project.world] }}
+        </p>
+      </div>
+
+      <div class="relative flex flex-1 flex-col px-1 pb-3 pt-5">
+        <h2 class="font-sans text-lg font-semibold leading-snug text-ink">
           {{ project.title }}
         </h2>
-      </component>
-      <p class="mt-3 max-w-2xl font-sans text-body text-muted">
-        {{ project.summary }}
-      </p>
-      <p v-if="study || demo" class="mt-4 font-sans text-sm font-medium">
-        {{ study ? "Explorer l'étude" : 'Voir le projet' }}
-        <span aria-hidden="true">{{ study ? '→' : '↗' }}</span>
+        <p v-if="year" class="mt-2 font-sans text-sm text-muted">
+          {{ year }}
+        </p>
+        <p class="mt-3 line-clamp-4 font-sans text-sm leading-relaxed text-accent">
+          {{ project.summary }}
+        </p>
         <span v-if="!study && demo" class="sr-only"> (lien externe)</span>
-      </p>
-    </div>
-
-    <div
-      v-if="study || demo"
-      class="mt-6 overflow-hidden rounded-md lg:mt-0 lg:opacity-0 lg:transition-opacity lg:duration lg:ease-standard lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 motion-reduce:lg:opacity-100"
-    >
-      <AppPicture
-        :src="project.cover"
-        :alt="project.title"
-        class="aspect-[16/10] w-full"
-        :style="{ 'view-transition-name': transitionName }"
-      />
-    </div>
+      </div>
+    </component>
   </article>
 </template>

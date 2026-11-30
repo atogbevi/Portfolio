@@ -17,7 +17,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="min-h-screen bg-canvas text-ink">
+  <div class="theme-paper min-h-screen bg-canvas text-ink">
     <a href="#contenu" class="skip-link font-sans text-sm font-medium">Aller au contenu</a>
     <main id="contenu" class="mx-auto flex min-h-screen max-w-page flex-col justify-center px-6 py-24">
       <p class="font-sans text-small font-medium uppercase text-muted">
