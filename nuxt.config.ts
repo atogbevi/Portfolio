@@ -18,8 +18,8 @@ export default defineNuxtConfig({
   modules: ['@nuxtjs/tailwindcss', '@vercel/analytics', '@nuxtjs/i18n'],
   i18n: {
     locales: [
-      { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
-      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+      { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.ts' },
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.ts' },
     ],
     defaultLocale: 'fr',
     strategy: 'prefix_except_default',

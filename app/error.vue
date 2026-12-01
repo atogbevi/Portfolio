@@ -3,6 +3,8 @@ import type { NuxtError } from '#app'
 
 const props = defineProps<{ error: NuxtError }>()
 
+useLocale()
+
 const title = computed(() =>
   props.error.statusCode === 404 ? 'Page introuvable' : 'Une erreur est survenue',
 )
@@ -12,7 +14,6 @@ useSeoMeta({
   description: 'Cette adresse ne correspond à aucune page du portfolio.',
   ogTitle: title,
   ogDescription: 'Cette adresse ne correspond à aucune page du portfolio.',
-  ogLocale: 'fr_FR',
 })
 </script>
 

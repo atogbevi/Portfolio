@@ -30,13 +30,13 @@ const year = new Date().getFullYear()
           <div>
             <p class="font-sans text-small font-medium uppercase text-muted">Plan du site</p>
             <ul class="mt-4 space-y-3 font-sans text-sm">
-              <li><NuxtLink to="/projets" class="hover:underline">Projets</NuxtLink></li>
-              <li><NuxtLink to="/a-propos" class="hover:underline">À propos</NuxtLink></li>
-              <li><NuxtLink to="/contact" class="hover:underline">Contact</NuxtLink></li>
+              <li><NuxtLinkLocale :to="{ name: 'projets' }" class="hover:underline">Projets</NuxtLinkLocale></li>
+              <li><NuxtLinkLocale :to="{ name: 'a-propos' }" class="hover:underline">À propos</NuxtLinkLocale></li>
+              <li><NuxtLinkLocale :to="{ name: 'contact' }" class="hover:underline">Contact</NuxtLinkLocale></li>
               <li v-for="world in visibleWorlds" :key="world.slug">
-                <NuxtLink :to="`/projets?monde=${world.slug}`" class="hover:underline">
+                <NuxtLinkLocale :to="{ name: 'projets', query: { monde: world.slug } }" class="hover:underline">
                   {{ world.kicker }}
-                </NuxtLink>
+                </NuxtLinkLocale>
               </li>
             </ul>
           </div>
@@ -55,6 +55,7 @@ const year = new Date().getFullYear()
 
       <div class="mt-16 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-6 font-sans text-sm text-muted">
         <p>© {{ year }} {{ site.signature }}</p>
+        <LanguageSwitcher />
         <p>{{ site.footerNote }}</p>
       </div>
     </PageContainer>

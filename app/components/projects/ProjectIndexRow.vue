@@ -13,6 +13,7 @@ const labels: Record<WorldSlug, string> = {
   photo: 'Photo',
 }
 
+const { localePath } = useLocale()
 const NuxtLink = resolveComponent('NuxtLink')
 const study = computed(() => hasCaseStudy(props.project))
 const demo = computed(() => props.project.links.demo || '')
@@ -24,7 +25,7 @@ const transitionName = computed(() => `project-${props.project.slug}`)
   <article class="flex h-full">
     <component
       :is="study ? NuxtLink : demo ? 'a' : 'div'"
-      :to="study ? `/projets/${project.slug}` : undefined"
+      :to="study ? localePath({ name: 'projets-slug', params: { slug: project.slug } }) : undefined"
       :href="!study && demo ? demo : undefined"
       :target="!study && demo ? '_blank' : undefined"
       :rel="!study && demo ? 'noopener noreferrer' : undefined"

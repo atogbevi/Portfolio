@@ -5,6 +5,7 @@ import { visibleWorlds } from '~/data/worlds'
 definePageMeta({ theme: 'dark' })
 
 const route = useRoute()
+const { localePath } = useLocale()
 
 const filters = [
   { id: 'tous', label: 'Tous' },
@@ -54,7 +55,7 @@ const worldLabel = (slug: WorldSlug) => visibleWorlds.find(world => world.slug =
           class="rounded-full border px-4 py-2 font-sans text-sm transition-colors duration-fast ease-standard"
           :class="active === filter.id ? 'border-accent bg-accent text-onAccent' : 'border-line text-ink hover:border-ink'"
           :aria-pressed="active === filter.id"
-          @click="navigateTo(hrefFor(filter.id))"
+          @click="navigateTo(localePath(hrefFor(filter.id)))"
         >
           {{ filter.label }}
         </button>

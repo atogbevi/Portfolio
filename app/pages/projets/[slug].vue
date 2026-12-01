@@ -103,13 +103,13 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
     </div>
 
     <PageContainer class="pt-6">
-      <NuxtLink
-        :to="`/projets?monde=${project.world}`"
+      <NuxtLinkLocale
+        :to="{ name: 'projets', query: { monde: project.world } }"
         class="inline-flex items-center gap-2 font-sans text-sm hover:underline"
       >
         <span aria-hidden="true">←</span>
         Retour aux projets
-      </NuxtLink>
+      </NuxtLinkLocale>
 
       <p v-if="position" class="mt-8 font-sans text-small font-medium uppercase text-muted">
         {{ position }}
@@ -272,9 +272,9 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
 
           <footer v-if="nextProject" class="mt-section border-t border-line pt-8">
             <p class="font-sans text-small font-medium uppercase text-muted">Projet suivant</p>
-            <NuxtLink :to="`/projets/${nextProject.slug}`" class="mt-2 inline-block font-serif text-h3 font-light hover:underline">
+            <NuxtLinkLocale :to="{ name: 'projets-slug', params: { slug: nextProject.slug } }" class="mt-2 inline-block font-serif text-h3 font-light hover:underline">
               {{ nextProject.title }}
-            </NuxtLink>
+            </NuxtLinkLocale>
           </footer>
         </div>
       </div>

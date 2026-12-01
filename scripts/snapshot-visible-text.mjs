@@ -114,10 +114,13 @@ async function compare() {
   console.log('French visible text matches the baseline')
 }
 
-const command = process.argv[2] || 'capture'
-if (command === 'capture') await capture()
-else if (command === 'compare') await compare()
-else {
-  console.error('Usage: node scripts/snapshot-visible-text.mjs capture|compare')
-  process.exit(1)
+const isDirectRun = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href
+if (isDirectRun) {
+  const command = process.argv[2] || 'capture'
+  if (command === 'capture') await capture()
+  else if (command === 'compare') await compare()
+  else {
+    console.error('Usage: node scripts/snapshot-visible-text.mjs capture|compare')
+    process.exit(1)
+  }
 }

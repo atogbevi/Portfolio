@@ -1,1 +1,6 @@
-{}
+{
+  "a11y": {
+    "localeGroup": "Language",
+    "localeChanged": "Language changed: English"
+  }
+}
