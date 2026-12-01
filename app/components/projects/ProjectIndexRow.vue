@@ -1,18 +1,12 @@
 <script setup lang="ts">
-import type { Project, WorldSlug } from '~/data/projects'
+import type { Project } from '~/data/projects'
 import { hasCaseStudy } from '~/data/projects'
 
 const props = defineProps<{
   project: Project
 }>()
 
-const labels: Record<WorldSlug, string> = {
-  web: 'Web',
-  data: 'Data',
-  design: 'Design',
-  photo: 'Photo',
-}
-
+const { t, localePath } = useLocale()
 const NuxtLink = resolveComponent('NuxtLink')
 const study = computed(() => hasCaseStudy(props.project))
 const demo = computed(() => props.project.links.demo || '')
@@ -24,7 +18,7 @@ const transitionName = computed(() => `project-${props.project.slug}`)
   <article class="flex h-full">
     <component
       :is="study ? NuxtLink : demo ? 'a' : 'div'"
-      :to="study ? `/projets/${project.slug}` : undefined"
+      :to="study ? localePath({ name: 'projets-slug', params: { slug: project.slug } }) : undefined"
       :href="!study && demo ? demo : undefined"
       :target="!study && demo ? '_blank' : undefined"
       :rel="!study && demo ? 'noopener noreferrer' : undefined"
@@ -43,7 +37,7 @@ const transitionName = computed(() => `project-${props.project.slug}`)
           :style="{ 'view-transition-name': transitionName }"
         />
         <p class="absolute bottom-3 right-3 bg-black px-2 py-1 font-sans text-[0.65rem] font-medium uppercase tracking-[0.14em] text-onDark">
-          {{ labels[project.world] }}
+          {{ t(`worlds.${project.world}.badge`) }}
         </p>
       </div>
 
@@ -57,7 +51,7 @@ const transitionName = computed(() => `project-${props.project.slug}`)
         <p class="mt-3 line-clamp-4 font-sans text-sm leading-relaxed text-accent">
           {{ project.summary }}
         </p>
-        <span v-if="!study && demo" class="sr-only"> (lien externe)</span>
+        <span v-if="!study && demo" class="sr-only">{{ t('projectsIndex.externalLink') }}</span>
       </div>
     </component>
   </article>

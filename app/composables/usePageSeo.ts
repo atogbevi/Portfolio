@@ -26,7 +26,6 @@ export function usePageSeo(options: {
     ogType: 'website',
     ogUrl: pageUrl,
     ogImage: imageUrl,
-    ogLocale: 'fr_FR',
     twitterCard: 'summary_large_image',
     twitterTitle: () => toValue(options.title),
     twitterDescription: () => toValue(options.description),

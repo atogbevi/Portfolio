@@ -7,9 +7,11 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "i18n:check": "node scripts/check-i18n.mjs",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@nuxtjs/i18n": "10.1.2",
     "@vercel/analytics": "^2.0.1",
     "nuxt": "^4.3.0",
     "vue": "^3.5.27",

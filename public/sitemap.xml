@@ -1,18 +1,183 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://atogbevi.github.io/Portfolio/</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/a-propos</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/contact</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets/economie-numerique-togo</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets/acces-electricite-togo</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets/acces-eau-potable-togo</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets/health-map</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets/sucu</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets/icy-kangaroo</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets/carte-de-mariage</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets/ustudi</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets/kizo</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets/bot-coin</loc></url>
-  <url><loc>https://atogbevi.github.io/Portfolio/projets/shoppy</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/a-propos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/a-propos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/a-propos"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/a-propos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/a-propos"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/contact"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/contact"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets/economie-numerique-togo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/economie-numerique-togo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/economie-numerique-togo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/economie-numerique-togo"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects/economie-numerique-togo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/economie-numerique-togo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/economie-numerique-togo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/economie-numerique-togo"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets/acces-electricite-togo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/acces-electricite-togo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/acces-electricite-togo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/acces-electricite-togo"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects/acces-electricite-togo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/acces-electricite-togo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/acces-electricite-togo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/acces-electricite-togo"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets/acces-eau-potable-togo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/acces-eau-potable-togo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/acces-eau-potable-togo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/acces-eau-potable-togo"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects/acces-eau-potable-togo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/acces-eau-potable-togo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/acces-eau-potable-togo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/acces-eau-potable-togo"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets/health-map</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/health-map"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/health-map"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/health-map"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects/health-map</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/health-map"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/health-map"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/health-map"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets/sucu</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/sucu"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/sucu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/sucu"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects/sucu</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/sucu"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/sucu"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/sucu"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets/icy-kangaroo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/icy-kangaroo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/icy-kangaroo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/icy-kangaroo"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects/icy-kangaroo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/icy-kangaroo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/icy-kangaroo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/icy-kangaroo"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets/carte-de-mariage</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/carte-de-mariage"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/carte-de-mariage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/carte-de-mariage"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects/carte-de-mariage</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/carte-de-mariage"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/carte-de-mariage"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/carte-de-mariage"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets/ustudi</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/ustudi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/ustudi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/ustudi"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects/ustudi</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/ustudi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/ustudi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/ustudi"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets/kizo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/kizo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/kizo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/kizo"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects/kizo</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/kizo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/kizo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/kizo"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets/bot-coin</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/bot-coin"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/bot-coin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/bot-coin"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects/bot-coin</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/bot-coin"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/bot-coin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/bot-coin"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/projets/shoppy</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/shoppy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/shoppy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/shoppy"/>
+  </url>
+  <url>
+    <loc>https://atogbevi.github.io/Portfolio/en/projects/shoppy</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://atogbevi.github.io/Portfolio/projets/shoppy"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://atogbevi.github.io/Portfolio/en/projects/shoppy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://atogbevi.github.io/Portfolio/projets/shoppy"/>
+  </url>
 </urlset>

@@ -14,6 +14,8 @@ const props = withDefaults(defineProps<{
   external: false,
 })
 
+const { localePath } = useLocale()
+
 const classes = computed(() => [
   'inline-flex items-center justify-center gap-2 rounded-full font-sans font-medium no-underline transition-colors duration-fast ease-standard',
   props.size === 'sm' ? 'px-3.5 py-1.5 text-sm' : 'px-5 py-2.5 text-sm',
@@ -24,7 +26,7 @@ const classes = computed(() => [
 </script>
 
 <template>
-  <NuxtLink v-if="to" :to="to" :class="classes">
+  <NuxtLink v-if="to" :to="localePath(to)" :class="classes">
     <slot />
   </NuxtLink>
   <a

@@ -1,25 +1,20 @@
 <script setup lang="ts">
+const { t, tm, rt } = useI18n()
 
-const faqs =[
-  {
-    question: 'Quels types de missions ?',
-    answer: 'Je suis disponible pour des missions de développement web, d\'analyse de données et de design.'
-  },
-  {
-    question: 'Quels délais ?',
-    answer: 'Les délais sont variables selon la complexité de la mission.'
-  },
-  {
-    question: 'Quels outils ?',
-    answer: 'J\'utilise des technologies modernes pour créer des interfaces fluides, intuitives et durables.'
-  }
-]
-
+const faqs = computed(() => {
+  const items = tm('faq.items')
+  if (!Array.isArray(items)) return []
+  return items.map((item) => {
+    const entry = item && typeof item === 'object' ? item as Record<string, unknown> : {}
+    const read = (value: unknown) => typeof value === 'string' ? value : rt(value as never)
+    return { question: read(entry.question), answer: read(entry.answer) }
+  })
+})
 </script>
 
 <template>
-  <section aria-label="Travailler avec moi">
-    <SectionHeading title="Travailler avec moi" italic="moi" />
+  <section :aria-label="t('faq.label')">
+    <SectionHeading :title="t('faq.title')" :italic="t('faq.italic')" />
     <div class="mt-8 border-b border-line">
       <details
         v-for="faq in faqs"
