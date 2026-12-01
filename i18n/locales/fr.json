@@ -86,20 +86,111 @@
   "worlds": {
     "web": {
       "kicker": "Développement web",
-      "badge": "Web"
+      "badge": "Web",
+      "title": "Le code comme architecture",
+      "summary": "Je conçois des environnements digitaux où la technique sert l’expérience. Mon approche repose sur des bases solides, des performances optimisées et une attention particulière aux détails. Chaque projet est pensé comme une architecture : claire, structurée, évolutive. J’utilise des technologies modernes pour créer des interfaces fluides, intuitives et durables. Pas de complexité inutile mais uniquement l’essentiel, bien exécuté."
     },
     "data": {
       "kicker": "Analyse de données",
-      "badge": "Data"
+      "badge": "Data",
+      "title": "De la donnée à la lecture",
+      "summary": "Je transforme des données brutes en informations exploitables. De l’ETL à la visualisation, je travaille sur des données réelles pour faire émerger des tendances, comprendre des problématiques et construire des outils d’aide à la décision."
     },
     "design": {
       "kicker": "Design graphique",
-      "badge": "Design"
+      "badge": "Design",
+      "title": "Formes et typos",
+      "summary": "Le design n’est pas qu’une simple décoration ; c’est une pensée visuelle. Je crée des identités visuelles qui ne se contentent pas d’être belles, mais qui traduisent une intention claire. Typographie, composition, rythme : chaque élément a un rôle précis."
     },
     "photo": {
       "kicker": "Photographie",
-      "badge": "Photo"
+      "badge": "Photo",
+      "title": "Styliser la vie",
+      "summary": "Observer les moments de calme dans un monde bruyant. Ma photographie se concentre sur l’architecture, les textures et la lumière naturelle, cherchant à extraire l’essence d’un sujet sans artifice."
     }
+  },
+  "project": {
+    "back": "Retour aux projets",
+    "synthesis": "Synthèse",
+    "role": "Rôle",
+    "tools": "Outils",
+    "keyResult": "Résultat clé",
+    "contents": "Sommaire",
+    "context": "Contexte",
+    "results": "Résultats {emphasis}",
+    "resultsEmphasis": "clés",
+    "approach": "Ma {emphasis}",
+    "approachEmphasis": "démarche",
+    "challenges": "Problèmes et {emphasis}",
+    "challengesEmphasis": "solutions",
+    "problem": "Problème",
+    "solution": "Solution",
+    "lessons": "Enseignements et {emphasis}",
+    "lessonsEmphasis": "limites",
+    "takeaway": "Ce que j'en retiens",
+    "limits": "Ce que les données ne permettent pas",
+    "later": "Avec plus de temps",
+    "next": "Projet suivant",
+    "notFoundTitle": "Projet introuvable",
+    "notFoundDescription": "Ce projet est introuvable.",
+    "missing": "Projet {emphasis}",
+    "missingEmphasis": "introuvable",
+    "missingBody": "Cette adresse ne correspond à aucun projet.",
+    "viewDashboard": "Voir le dashboard",
+    "viewProject": "Voir le projet",
+    "viewCode": "Voir le code",
+    "viewReport": "Lire le rapport (PDF)",
+    "gallery": "Galerie"
+  },
+  "about": {
+    "title": "À propos — Angelica Togbevi",
+    "description": "Angelica Togbevi, développeuse et créative. ALVA STUDIO est mon espace de création.",
+    "heading": "Développeuse et {emphasis}",
+    "emphasis": "créative",
+    "lead": "Entre code et création. Je suis Angelica Togbevi, développeuse et créative. J’explore la rencontre entre design, code et image pour créer des expériences digitales sensibles et efficaces.",
+    "studio": "{studio} est mon espace de création. Un studio personnel où chaque projet est pensé avec intention, à la recherche d’un équilibre entre esthétique, performance et sens.",
+    "practices": "Trois pratiques",
+    "practicesItalic": "pratiques",
+    "skills": "Compétences déjà en jeu",
+    "skillsItalic": "jeu",
+    "skillDesign": "Design",
+    "method": "Manière de travailler",
+    "methodItalic": "travailler",
+    "principles": [
+      "Pas de complexité inutile mais uniquement l’essentiel, bien exécuté.",
+      "Chaque projet est pensé comme une architecture : claire, structurée, évolutive.",
+      "Typographie, composition, rythme : chaque élément a un rôle précis."
+    ]
+  },
+  "contact": {
+    "title": "Contact — Angelica Togbevi",
+    "description": "Écrire à Angelica Togbevi, ALVA STUDIO.",
+    "email": "Email",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyError": "La copie automatique est indisponible. L’adresse reste sélectionnable ci-dessus.",
+    "phone": "Téléphone",
+    "whatsapp": "WhatsApp",
+    "writeWhatsapp": "Écrire sur WhatsApp"
+  },
+  "faq": {
+    "label": "Travailler avec moi",
+    "title": "Travailler avec moi",
+    "italic": "moi",
+    "items": [
+      {
+        "question": "Quels types de missions ?",
+        "answer": "Je suis disponible pour des missions de développement web, d'analyse de données et de design."
+      },
+      {
+        "question": "Quels délais ?",
+        "answer": "Les délais sont variables selon la complexité de la mission."
+      },
+      {
+        "question": "Quels outils ?",
+        "answer": "J'utilise des technologies modernes pour créer des interfaces fluides, intuitives et durables."
+      }
+    ]
   },
   "projects": {
     "economie-numerique-togo": {

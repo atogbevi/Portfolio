@@ -2,7 +2,6 @@ export const site = {
   name: 'Angelica Togbevi',
   studio: 'ALVA STUDIO',
   signature: 'Angelica Togbevi, ALVA STUDIO',
-  availability: 'Disponible pour des collaborations',
   email: 'atogbevi.wk@gmail.com',
   phoneDisplay: '+228 91 60 12 37',
   phoneTel: '+22891601237',

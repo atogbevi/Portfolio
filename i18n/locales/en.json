@@ -86,20 +86,111 @@
   "worlds": {
     "web": {
       "kicker": "Web development",
-      "badge": "Web"
+      "badge": "Web",
+      "title": "Code as architecture",
+      "summary": "I design digital environments where technique serves the experience. My approach rests on solid foundations, optimized performance, and close attention to detail. Each project is thought of as an architecture: clear, structured, able to evolve. I use modern technologies to create interfaces that are fluid, intuitive, and lasting. No unnecessary complexity, only what is essential, well executed."
     },
     "data": {
       "kicker": "Data analysis",
-      "badge": "Data"
+      "badge": "Data",
+      "title": "From data to reading",
+      "summary": "I turn raw data into information that can be used. From ETL to visualization, I work with real data to bring trends out, understand problems, and build decision-support tools."
     },
     "design": {
       "kicker": "Graphic design",
-      "badge": "Design"
+      "badge": "Design",
+      "title": "Forms and type",
+      "summary": "Design is not mere decoration; it is visual thinking. I create visual identities that do not settle for being beautiful, but that express a clear intention. Typography, composition, rhythm: each element has a precise role."
     },
     "photo": {
       "kicker": "Photography",
-      "badge": "Photo"
+      "badge": "Photo",
+      "title": "Styling life",
+      "summary": "Watching for quiet moments in a noisy world. My photography focuses on architecture, textures, and natural light, seeking to draw out the essence of a subject without artifice."
     }
+  },
+  "project": {
+    "back": "Back to the projects",
+    "synthesis": "Summary",
+    "role": "Role",
+    "tools": "Tools",
+    "keyResult": "Key result",
+    "contents": "Contents",
+    "context": "Context",
+    "results": "Key {emphasis}",
+    "resultsEmphasis": "results",
+    "approach": "My {emphasis}",
+    "approachEmphasis": "approach",
+    "challenges": "Problems and {emphasis}",
+    "challengesEmphasis": "solutions",
+    "problem": "Problem",
+    "solution": "Solution",
+    "lessons": "Lessons and {emphasis}",
+    "lessonsEmphasis": "limits",
+    "takeaway": "What I take from it",
+    "limits": "What the data does not allow",
+    "later": "With more time",
+    "next": "Next project",
+    "notFoundTitle": "Project not found",
+    "notFoundDescription": "This project cannot be found.",
+    "missing": "Project {emphasis}",
+    "missingEmphasis": "not found",
+    "missingBody": "This address does not match any project.",
+    "viewDashboard": "View the dashboard",
+    "viewProject": "View the project",
+    "viewCode": "View the code",
+    "viewReport": "Read the report (PDF)",
+    "gallery": "Gallery"
+  },
+  "about": {
+    "title": "About — Angelica Togbevi",
+    "description": "Angelica Togbevi, a developer and creative. ALVA STUDIO is my creative space.",
+    "heading": "Developer and {emphasis}",
+    "emphasis": "creative",
+    "lead": "Between code and creation. I am Angelica Togbevi, a developer and creative. I explore where design, code, and image meet, to create digital experiences that are sensitive and effective.",
+    "studio": "{studio} is my creative space. A personal studio where each project is shaped with intention, looking for a balance between aesthetics, performance, and meaning.",
+    "practices": "Three practices",
+    "practicesItalic": "practices",
+    "skills": "Skills already in play",
+    "skillsItalic": "play",
+    "skillDesign": "Design",
+    "method": "Way of working",
+    "methodItalic": "working",
+    "principles": [
+      "No unnecessary complexity, only what is essential, well executed.",
+      "Each project is thought of as an architecture: clear, structured, able to evolve.",
+      "Typography, composition, rhythm: each element has a precise role."
+    ]
+  },
+  "contact": {
+    "title": "Contact — Angelica Togbevi",
+    "description": "Write to Angelica Togbevi, ALVA STUDIO.",
+    "email": "Email",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyError": "Automatic copying is unavailable. The address above can still be selected.",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "writeWhatsapp": "Write on WhatsApp"
+  },
+  "faq": {
+    "label": "Work with me",
+    "title": "Work with me",
+    "italic": "me",
+    "items": [
+      {
+        "question": "What kinds of work?",
+        "answer": "I am available for web development, data analysis, and design work."
+      },
+      {
+        "question": "What timelines?",
+        "answer": "Timelines vary with the complexity of the work."
+      },
+      {
+        "question": "What tools?",
+        "answer": "I use modern technologies to create interfaces that are fluid, intuitive, and lasting."
+      }
+    ]
   },
   "projects": {
     "economie-numerique-togo": {

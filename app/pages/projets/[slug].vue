@@ -4,6 +4,7 @@ import { hasCaseStudy } from '~/data/projects'
 definePageMeta({ theme: 'dark' })
 
 const route = useRoute()
+const { t } = useLocale()
 const allProjects = useProjects()
 
 const slug = computed(() => {
@@ -19,24 +20,26 @@ if (import.meta.server && !project.value) {
 }
 
 usePageSeo({
-  title: () => project.value?.title ?? 'Projet introuvable',
-  description: () => project.value?.tagline ?? 'Ce projet est introuvable.',
+  title: () => project.value?.title ?? t('project.notFoundTitle'),
+  description: () => project.value?.tagline ?? t('project.notFoundDescription'),
   image: () => project.value?.cover || 'images/photo.png',
 })
 
-const linkLabels = {
-  demo: 'Voir le dashboard',
-  code: 'Voir le code',
-  report: 'Lire le rapport (PDF)',
-} as const
+const linkKeys = ['demo', 'code', 'report'] as const
 
 const actions = computed(() => {
   const current = project.value
   if (!current) return []
-  return (Object.keys(linkLabels) as (keyof typeof linkLabels)[]).flatMap((key) => {
+  return linkKeys.flatMap((key) => {
     const href = current.links[key]
     if (!href) return []
-    const label = key === 'demo' && current.world !== 'data' ? 'Voir le projet' : linkLabels[key]
+    const label = key === 'demo' && current.world !== 'data'
+      ? t('project.viewProject')
+      : key === 'demo'
+        ? t('project.viewDashboard')
+        : key === 'code'
+          ? t('project.viewCode')
+          : t('project.viewReport')
     return [{ key, href, label }]
   })
 })
@@ -54,14 +57,14 @@ const toc = computed(() => {
   const current = project.value
   if (!current) return []
   const items: { id: string; label: string }[] = []
-  if (current.context.length) items.push({ id: 'contexte', label: 'Contexte' })
-  if (current.kpis.length) items.push({ id: 'resultats', label: 'Résultats clés' })
-  if (current.steps.length) items.push({ id: 'demarche', label: 'Ma démarche' })
-  if (current.challenges.length) items.push({ id: 'defis', label: 'Problèmes et solutions' })
+  if (current.context.length) items.push({ id: 'contexte', label: t('project.context') })
+  if (current.kpis.length) items.push({ id: 'resultats', label: t('project.results', { emphasis: t('project.resultsEmphasis') }) })
+  if (current.steps.length) items.push({ id: 'demarche', label: t('project.approach', { emphasis: t('project.approachEmphasis') }) })
+  if (current.challenges.length) items.push({ id: 'defis', label: t('project.challenges', { emphasis: t('project.challengesEmphasis') }) })
   if (current.lessons.length || current.limits.length || current.next.length) {
-    items.push({ id: 'enseignements', label: 'Enseignements et limites' })
+    items.push({ id: 'enseignements', label: t('project.lessons', { emphasis: t('project.lessonsEmphasis') }) })
   }
-  if (current.gallery.length) items.push({ id: 'galerie', label: 'Galerie' })
+  if (current.gallery.length) items.push({ id: 'galerie', label: t('project.gallery') })
   return items
 })
 
@@ -109,7 +112,7 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
         class="inline-flex items-center gap-2 font-sans text-sm hover:underline"
       >
         <span aria-hidden="true">←</span>
-        Retour aux projets
+        {{ t('project.back') }}
       </NuxtLinkLocale>
 
       <p v-if="position" class="mt-8 font-sans text-small font-medium uppercase text-muted">
@@ -122,13 +125,13 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
         {{ project.tagline }}
       </p>
 
-      <section class="mt-10 grid gap-6 rounded-md border border-line p-5 sm:p-6 lg:grid-cols-3" aria-label="Synthèse">
+      <section class="mt-10 grid gap-6 rounded-md border border-line p-5 sm:p-6 lg:grid-cols-3" :aria-label="t('project.synthesis')">
         <div>
-          <p class="font-sans text-small font-medium uppercase text-muted">Rôle</p>
+          <p class="font-sans text-small font-medium uppercase text-muted">{{ t('project.role') }}</p>
           <p class="mt-2 font-sans text-sm leading-relaxed">{{ project.role }}</p>
         </div>
         <div v-if="project.stack.length">
-          <p class="font-sans text-small font-medium uppercase text-muted">Outils</p>
+          <p class="font-sans text-small font-medium uppercase text-muted">{{ t('project.tools') }}</p>
           <ul class="mt-3 flex flex-wrap gap-2">
             <li v-for="item in project.stack" :key="item">
               <Tag>{{ item }}</Tag>
@@ -136,7 +139,7 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
           </ul>
         </div>
         <div v-if="keyResult">
-          <p class="font-sans text-small font-medium uppercase text-muted">Résultat clé</p>
+          <p class="font-sans text-small font-medium uppercase text-muted">{{ t('project.keyResult') }}</p>
           <p class="mt-2 font-serif text-h3 font-light tabular-nums">{{ keyResult.value }}</p>
           <p class="mt-2 font-sans text-sm leading-relaxed text-muted">{{ keyResult.label }}</p>
         </div>
@@ -163,9 +166,9 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
       </div>
 
       <div class="mt-14 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
-        <nav v-if="toc.length" class="mb-10 hidden lg:block" aria-label="Sommaire">
+        <nav v-if="toc.length" class="mb-10 hidden lg:block" :aria-label="t('project.contents')">
           <div class="sticky top-28">
-            <p class="font-sans text-small font-medium uppercase text-muted">Sommaire</p>
+            <p class="font-sans text-small font-medium uppercase text-muted">{{ t('project.contents') }}</p>
             <ol class="mt-4 space-y-3">
               <li v-for="item in toc" :key="item.id">
                 <a :href="`#${item.id}`" class="font-sans text-sm hover:underline">{{ item.label }}</a>
@@ -176,14 +179,18 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
 
         <div class="min-w-0">
           <section v-if="project.context.length" id="contexte" class="scroll-mt-28">
-            <h2 class="font-serif text-h2 font-light">Contexte</h2>
+            <h2 class="font-serif text-h2 font-light">{{ t('project.context') }}</h2>
             <div class="mt-5 flex max-w-3xl flex-col gap-4 font-sans text-body leading-relaxed">
               <p v-for="(paragraph, index) in project.context" :key="index">{{ paragraph }}</p>
             </div>
           </section>
 
           <section v-if="project.kpis.length" id="resultats" class="mt-section scroll-mt-28">
-            <h2 class="font-serif text-h2 font-light">Résultats <span class="italic">clés</span></h2>
+            <i18n-t keypath="project.results" tag="h2" class="font-serif text-h2 font-light">
+              <template #emphasis>
+                <span class="italic">{{ t('project.resultsEmphasis') }}</span>
+              </template>
+            </i18n-t>
             <dl class="mt-6 grid gap-4 sm:grid-cols-2">
               <div
                 v-for="kpi in project.kpis"
@@ -197,7 +204,11 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
           </section>
 
           <section v-if="project.steps.length" id="demarche" class="mt-section scroll-mt-28">
-            <h2 class="font-serif text-h2 font-light">Ma <span class="italic">démarche</span></h2>
+            <i18n-t keypath="project.approach" tag="h2" class="font-serif text-h2 font-light">
+              <template #emphasis>
+                <span class="italic">{{ t('project.approachEmphasis') }}</span>
+              </template>
+            </i18n-t>
             <ol class="mt-6 max-w-3xl">
               <li
                 v-for="(step, index) in project.steps"
@@ -217,7 +228,11 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
 
           <section v-if="project.challenges.length" id="defis" class="mt-section scroll-mt-28">
             <div class="surface-dark rounded-md bg-surfaceDark px-5 py-10 text-onDark sm:px-8">
-              <h2 class="font-serif text-h2 font-light">Problèmes et <span class="italic">solutions</span></h2>
+              <i18n-t keypath="project.challenges" tag="h2" class="font-serif text-h2 font-light">
+                <template #emphasis>
+                  <span class="italic">{{ t('project.challengesEmphasis') }}</span>
+                </template>
+              </i18n-t>
               <div class="mt-6">
                 <article
                   v-for="(challenge, index) in project.challenges"
@@ -232,9 +247,9 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
                   <h3 v-if="splitProblem(challenge.problem).lead" class="mt-3 font-serif text-h3 font-light">
                     {{ splitProblem(challenge.problem).lead }}
                   </h3>
-                  <p class="mt-4 font-sans text-small font-medium uppercase">Problème</p>
+                  <p class="mt-4 font-sans text-small font-medium uppercase">{{ t('project.problem') }}</p>
                   <p class="mt-2 font-sans text-body leading-relaxed">{{ splitProblem(challenge.problem).body }}</p>
-                  <p class="mt-4 font-sans text-small font-medium uppercase">Solution</p>
+                  <p class="mt-4 font-sans text-small font-medium uppercase">{{ t('project.solution') }}</p>
                   <p class="mt-2 font-sans text-body leading-relaxed">{{ challenge.solution }}</p>
                 </article>
               </div>
@@ -246,22 +261,26 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
             id="enseignements"
             class="mt-section scroll-mt-28"
           >
-            <h2 class="font-serif text-h2 font-light">Enseignements et <span class="italic">limites</span></h2>
+            <i18n-t keypath="project.lessons" tag="h2" class="font-serif text-h2 font-light">
+              <template #emphasis>
+                <span class="italic">{{ t('project.lessonsEmphasis') }}</span>
+              </template>
+            </i18n-t>
             <div class="mt-6 grid gap-10 md:grid-cols-3">
               <div v-if="project.lessons.length">
-                <h3 class="font-sans text-sm font-medium text-accent">Ce que j'en retiens</h3>
+                <h3 class="font-sans text-sm font-medium text-accent">{{ t('project.takeaway') }}</h3>
                 <ul class="mt-3 space-y-3 font-sans text-sm leading-relaxed">
                   <li v-for="item in project.lessons" :key="item">{{ item }}</li>
                 </ul>
               </div>
               <div v-if="project.limits.length">
-                <h3 class="font-sans text-sm font-medium text-accent">Ce que les données ne permettent pas</h3>
+                <h3 class="font-sans text-sm font-medium text-accent">{{ t('project.limits') }}</h3>
                 <ul class="mt-3 space-y-3 font-sans text-sm leading-relaxed">
                   <li v-for="item in project.limits" :key="item">{{ item }}</li>
                 </ul>
               </div>
               <div v-if="project.next.length">
-                <h3 class="font-sans text-sm font-medium text-accent">Avec plus de temps</h3>
+                <h3 class="font-sans text-sm font-medium text-accent">{{ t('project.later') }}</h3>
                 <ul class="mt-3 space-y-3 font-sans text-sm leading-relaxed">
                   <li v-for="item in project.next" :key="item">{{ item }}</li>
                 </ul>
@@ -272,7 +291,7 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
           <ProjectGallery v-if="project.gallery.length" id="galerie" :images="project.gallery" class="scroll-mt-28" />
 
           <footer v-if="nextProject" class="mt-section border-t border-line pt-8">
-            <p class="font-sans text-small font-medium uppercase text-muted">Projet suivant</p>
+            <p class="font-sans text-small font-medium uppercase text-muted">{{ t('project.next') }}</p>
             <NuxtLinkLocale :to="{ name: 'projets-slug', params: { slug: nextProject.slug } }" class="mt-2 inline-block font-serif text-h3 font-light hover:underline">
               {{ nextProject.title }}
             </NuxtLinkLocale>
@@ -285,11 +304,15 @@ const transitionName = computed(() => project.value ? `project-${project.value.s
   <article v-else class="px-6 py-24">
     <PageContainer>
       <p class="font-sans text-small font-medium uppercase text-muted">404</p>
-      <h1 class="mt-6 font-serif text-h1 font-light">Projet <span class="italic">introuvable</span></h1>
-      <p class="mt-6 max-w-xl font-sans text-body">Cette adresse ne correspond à aucun projet.</p>
+      <i18n-t keypath="project.missing" tag="h1" class="mt-6 font-serif text-h1 font-light">
+        <template #emphasis>
+          <span class="italic">{{ t('project.missingEmphasis') }}</span>
+        </template>
+      </i18n-t>
+      <p class="mt-6 max-w-xl font-sans text-body">{{ t('project.missingBody') }}</p>
       <div class="mt-10 flex flex-wrap gap-3">
-        <Button to="/">Retour à l'accueil</Button>
-        <Button to="/projets" variant="ghost">Voir les projets</Button>
+        <Button to="/">{{ t('error.backHome') }}</Button>
+        <Button to="/projets" variant="ghost">{{ t('common.viewProjects') }}</Button>
       </div>
     </PageContainer>
   </article>
