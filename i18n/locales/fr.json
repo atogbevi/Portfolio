@@ -70,18 +70,35 @@
     "testimonialsTitle": "Ce que l'on en dit",
     "testimonialsItalic": "dit"
   },
+  "projectsIndex": {
+    "title": "Projets — Angelica Togbevi",
+    "description": "Études de développement web, analyses de données et pièces de design graphique.",
+    "kicker": "Index",
+    "heading": "Les projets, {emphasis} par un",
+    "emphasis": "un",
+    "lead": "{count} études détaillées, et les pièces de design.",
+    "filterGroup": "Filtrer par monde",
+    "filterAll": "Tous",
+    "count": "{n} projet — {world}|{n} projets — {world}",
+    "empty": "Aucun projet dans cette sélection.",
+    "externalLink": " (lien externe)"
+  },
   "worlds": {
     "web": {
-      "kicker": "Développement web"
+      "kicker": "Développement web",
+      "badge": "Web"
     },
     "data": {
-      "kicker": "Analyse de données"
+      "kicker": "Analyse de données",
+      "badge": "Data"
     },
     "design": {
-      "kicker": "Design graphique"
+      "kicker": "Design graphique",
+      "badge": "Design"
     },
     "photo": {
-      "kicker": "Photographie"
+      "kicker": "Photographie",
+      "badge": "Photo"
     }
   }
 }

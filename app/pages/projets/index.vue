@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { hasCaseStudy, projects, type WorldSlug } from '~/data/projects'
+import { hasCaseStudy, projects } from '~/data/projects'
 import { visibleWorlds } from '~/data/worlds'
 
 definePageMeta({ theme: 'dark' })
 
 const route = useRoute()
-const { localePath } = useLocale()
+const { t, localePath } = useLocale()
 
-const filters = [
-  { id: 'tous', label: 'Tous' },
-  ...visibleWorlds.map(world => ({ id: world.slug, label: world.kicker })),
-] as const
+const filters = computed(() => [
+  { id: 'tous', label: t('projectsIndex.filterAll') },
+  ...visibleWorlds.map(world => ({ id: world.slug, label: t(`worlds.${world.slug}.kicker`) })),
+])
 
 const active = computed(() => {
   const value = route.query.monde
@@ -29,25 +29,27 @@ function hrefFor(id: string) {
 }
 
 usePageSeo({
-  title: 'Projets — Angelica Togbevi',
-  description: 'Études de développement web, analyses de données et pièces de design graphique.',
+  title: () => t('projectsIndex.title'),
+  description: () => t('projectsIndex.description'),
 })
 
-const worldLabel = (slug: WorldSlug) => visibleWorlds.find(world => world.slug === slug)?.kicker ?? slug
+const caseStudyCount = computed(() => projects.filter(hasCaseStudy).length)
 </script>
 
 <template>
   <section class="pb-section pt-8 xl:px-20">
     <PageContainer>
-      <p class="font-sans text-small font-medium uppercase text-muted">Index</p>
-      <h1 class="mt-4 max-w-4xl font-serif text-h1 font-light">
-        Les projets, <span class="italic">un</span> par un
-      </h1>
+      <p class="font-sans text-small font-medium uppercase text-muted">{{ t('projectsIndex.kicker') }}</p>
+      <i18n-t keypath="projectsIndex.heading" tag="h1" class="mt-4 max-w-4xl font-serif text-h1 font-light">
+        <template #emphasis>
+          <span class="italic">{{ t('projectsIndex.emphasis') }}</span>
+        </template>
+      </i18n-t>
       <p class="mt-6 max-w-2xl font-sans text-body text-muted">
-        {{ projects.filter(hasCaseStudy).length }} études détaillées, et les pièces de design.
+        {{ t('projectsIndex.lead', { count: caseStudyCount }) }}
       </p>
 
-      <div class="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filtrer par monde">
+      <div class="mt-10 flex flex-wrap gap-2" role="group" :aria-label="t('projectsIndex.filterGroup')">
         <button
           v-for="filter in filters"
           :key="filter.id"
@@ -62,7 +64,7 @@ const worldLabel = (slug: WorldSlug) => visibleWorlds.find(world => world.slug =
       </div>
 
       <p v-if="active !== 'tous'" class="mt-6 font-sans text-sm text-muted">
-        {{ filtered.length }} projet{{ filtered.length > 1 ? 's' : '' }} — {{ worldLabel(active) }}
+        {{ t('projectsIndex.count', { n: filtered.length, world: t(`worlds.${active}.kicker`) }, filtered.length) }}
       </p>
 
       <ul v-if="filtered.length" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -73,7 +75,7 @@ const worldLabel = (slug: WorldSlug) => visibleWorlds.find(world => world.slug =
         </li>
       </ul>
       <p v-else class="mt-16 font-serif text-h3 font-light">
-        Aucun projet dans cette sélection.
+        {{ t('projectsIndex.empty') }}
       </p>
     </PageContainer>
   </section>

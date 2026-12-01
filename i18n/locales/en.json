@@ -70,18 +70,35 @@
     "testimonialsTitle": "What people say",
     "testimonialsItalic": "say"
   },
+  "projectsIndex": {
+    "title": "Projects — Angelica Togbevi",
+    "description": "Web development studies, data analyses, and graphic design pieces.",
+    "kicker": "Index",
+    "heading": "The projects, {emphasis} by one",
+    "emphasis": "one",
+    "lead": "{count} detailed studies, and the design pieces.",
+    "filterGroup": "Filter by world",
+    "filterAll": "All",
+    "count": "{n} project — {world}|{n} projects — {world}",
+    "empty": "No projects in this selection.",
+    "externalLink": " (external link)"
+  },
   "worlds": {
     "web": {
-      "kicker": "Web development"
+      "kicker": "Web development",
+      "badge": "Web"
     },
     "data": {
-      "kicker": "Data analysis"
+      "kicker": "Data analysis",
+      "badge": "Data"
     },
     "design": {
-      "kicker": "Graphic design"
+      "kicker": "Graphic design",
+      "badge": "Design"
     },
     "photo": {
-      "kicker": "Photography"
+      "kicker": "Photography",
+      "badge": "Photo"
     }
   }
 }
