@@ -43,6 +43,33 @@
   "seo": {
     "jobTitle": "Developer and creative"
   },
+  "home": {
+    "title": "Angelica Togbevi — ALVA STUDIO",
+    "description": "Between code and creation. I am Angelica Togbevi, a developer and creative.",
+    "availability": "Available for collaborations",
+    "heading": "Digital {emphasis}",
+    "emphasis": "craft",
+    "intro": "shaped with intention. Between code and creation. I am Angelica Togbevi, a developer and creative. I explore where design, code, and image meet, to create digital experiences that are sensitive and effective. {studio} is my creative space.",
+    "portraitAlt": "Angelica Togbevi",
+    "featuredKicker": "Selection",
+    "featuredTitle": "Projects in the spotlight",
+    "featuredItalic": "spotlight",
+    "aboutKicker": "About",
+    "aboutTitle": "A personal studio",
+    "aboutItalic": "personal",
+    "aboutBody": "I am Angelica Togbevi, a developer and creative. ALVA STUDIO is my creative space, a personal studio where each project is shaped with intention, looking for a balance between aesthetics, performance, and meaning.",
+    "readMore": "Read more",
+    "together": "Let's create something {emphasis}.",
+    "togetherEmphasis": "together",
+    "kpiKicker": "In short",
+    "kpiPractices": "practices: web, data, design",
+    "kpiStudies": "detailed studies",
+    "kpiPieces": "design pieces",
+    "kpiTools": "tools already in play",
+    "testimonialsLabel": "Testimonials",
+    "testimonialsTitle": "What people say",
+    "testimonialsItalic": "say"
+  },
   "worlds": {
     "web": {
       "kicker": "Web development"
