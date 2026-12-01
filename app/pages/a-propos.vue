@@ -3,8 +3,10 @@ import { site } from '~/data/site'
 import { skillsByWorld, visibleWorlds } from '~/data/worlds'
 import { publicAsset } from '~/utils/publicAsset'
 
-const { t, tm, rt } = useI18n()
-const cv = publicAsset(site.cvFile)
+const { t, tm, rt, locale } = useI18n()
+const cvLocale = computed(() => (locale.value === 'en' ? 'en' : 'fr'))
+const cv = computed(() => publicAsset(site.cvFile[cvLocale.value]))
+const cvDownloadName = computed(() => site.cvDownloadName[cvLocale.value])
 
 const skillGroups = computed(() => [
   { label: t('worlds.web.kicker'), items: skillsByWorld.web ?? [] },
@@ -87,7 +89,7 @@ usePageSeo({
       </section>
 
       <section class="mt-section flex flex-wrap items-center gap-4">
-        <Button :href="cv" :download="site.cvDownloadName">{{ t('header.downloadCvShort') }}</Button>
+        <Button :href="cv" :download="cvDownloadName">{{ t('header.downloadCvShort') }}</Button>
         <Button to="/contact" variant="ghost">{{ t('common.contactMe') }}</Button>
       </section>
     </PageContainer>

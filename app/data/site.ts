@@ -6,8 +6,8 @@ export const site = {
   phoneDisplay: '+228 91 60 12 37',
   phoneTel: '+22891601237',
   whatsapp: 'https://wa.me/22891601237',
-  cvFile: 'cv_fr.pdf',
-  cvDownloadName: 'CV_FR_ANGELICA_TOGBEVI.pdf',
+  cvFile: { fr: 'cv_fr.pdf', en: 'cv_en.pdf' },
+  cvDownloadName: { fr: 'CV_FR_ANGELICA_TOGBEVI.pdf', en: 'CV_EN_ANGELICA_TOGBEVI.pdf' },
   url: 'https://atogbevi.github.io/Portfolio',
   socials: [
     {

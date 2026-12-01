@@ -3,12 +3,14 @@ import { site } from '~/data/site'
 import { publicAsset } from '~/utils/publicAsset'
 
 const route = useRoute()
-const { t } = useLocale()
+const { t, locale } = useLocale()
 const open = ref(false)
 const trigger = ref<HTMLButtonElement | null>(null)
 const panel = ref<HTMLElement | null>(null)
 const logo = publicAsset('images/logo.png')
-const cv = publicAsset(site.cvFile)
+const cvLocale = computed(() => (locale.value === 'en' ? 'en' : 'fr'))
+const cv = computed(() => publicAsset(site.cvFile[cvLocale.value]))
+const cvDownloadName = computed(() => site.cvDownloadName[cvLocale.value])
 
 const links = computed(() => [
   { name: 'index', label: t('nav.home') },
@@ -84,7 +86,7 @@ onUnmounted(() => {
         <LanguageSwitcher />
         <a
           :href="cv"
-          :download="site.cvDownloadName"
+          :download="cvDownloadName"
           class="rounded-full px-3 py-2 font-sans text-sm font-medium text-ink hover:text-accentInk"
           :aria-label="t('header.downloadCv')"
         >
@@ -138,7 +140,7 @@ onUnmounted(() => {
         </NuxtLinkLocale>
         <LanguageSwitcher />
       </nav>
-      <a :href="cv" :download="site.cvDownloadName" class="mt-auto font-sans text-sm">
+      <a :href="cv" :download="cvDownloadName" class="mt-auto font-sans text-sm">
         {{ t('header.downloadCvShort') }}
       </a>
     </div>
