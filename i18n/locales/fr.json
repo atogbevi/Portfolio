@@ -1,7 +1,60 @@
 {
+  "common": {
+    "viewProjects": "Voir les projets",
+    "contactMe": "Me contacter"
+  },
+  "nav": {
+    "home": "Accueil",
+    "projects": "Projets",
+    "about": "À propos",
+    "contact": "Contact"
+  },
+  "header": {
+    "logoHome": "ALVA STUDIO, accueil",
+    "mainNav": "Navigation principale",
+    "mobileNav": "Navigation mobile",
+    "menu": "Menu",
+    "close": "Fermer",
+    "downloadCv": "Télécharger le CV (PDF)",
+    "downloadCvShort": "Télécharger le CV"
+  },
+  "footer": {
+    "headline": "Créons quelque chose qui {emphasis}.",
+    "emphasis": "dure",
+    "sitemap": "Plan du site",
+    "social": "Réseaux",
+    "note": "Signature — à compléter."
+  },
   "a11y": {
+    "skip": "Aller au contenu",
     "localeGroup": "Langue",
     "localeChanged": "Langue changée : français"
+  },
+  "error": {
+    "notFoundTitle": "Page introuvable",
+    "genericTitle": "Une erreur est survenue",
+    "metaDescription": "Cette adresse ne correspond à aucune page du portfolio.",
+    "statusFallback": "Erreur",
+    "heading": "Page {missing}",
+    "missing": "introuvable",
+    "body": "Cette adresse ne correspond à aucune page.",
+    "backHome": "Retour à l'accueil"
+  },
+  "seo": {
+    "jobTitle": "Développeuse et créative"
+  },
+  "worlds": {
+    "web": {
+      "kicker": "Développement web"
+    },
+    "data": {
+      "kicker": "Analyse de données"
+    },
+    "design": {
+      "kicker": "Design graphique"
+    },
+    "photo": {
+      "kicker": "Photographie"
+    }
   }
 }
-

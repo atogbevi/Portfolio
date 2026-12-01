@@ -10,7 +10,6 @@ export const site = {
   cvFile: 'cv_fr.pdf',
   cvDownloadName: 'CV_FR_ANGELICA_TOGBEVI.pdf',
   url: 'https://atogbevi.github.io/Portfolio',
-  footerNote: 'Signature — à compléter.',
   socials: [
     {
       name: 'LinkedIn',

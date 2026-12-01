@@ -1,26 +1,28 @@
 <script setup lang="ts">
 import { site } from '~/data/site'
 
-const person = {
+const { t } = useLocale()
+
+const personJson = computed(() => JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
   url: `${site.url}/`,
   email: site.email,
   telephone: site.phoneTel,
-  jobTitle: 'Développeuse et créative',
+  jobTitle: t('seo.jobTitle'),
   worksFor: {
     '@type': 'Organization',
     name: site.studio,
   },
   sameAs: site.socials.map(social => social.url),
-}
+}))
 
 useHead({
   script: [
     {
       type: 'application/ld+json',
-      innerHTML: JSON.stringify(person),
+      innerHTML: personJson,
     },
   ],
 })

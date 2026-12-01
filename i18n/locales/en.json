@@ -1,6 +1,60 @@
 {
+  "common": {
+    "viewProjects": "View the projects",
+    "contactMe": "Contact me"
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "header": {
+    "logoHome": "ALVA STUDIO, home",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "menu": "Menu",
+    "close": "Close",
+    "downloadCv": "Download the CV (PDF)",
+    "downloadCvShort": "Download the CV"
+  },
+  "footer": {
+    "headline": "Let's create something that {emphasis}.",
+    "emphasis": "lasts",
+    "sitemap": "Sitemap",
+    "social": "Social",
+    "note": "Signature — to be completed."
+  },
   "a11y": {
+    "skip": "Skip to content",
     "localeGroup": "Language",
     "localeChanged": "Language changed: English"
+  },
+  "error": {
+    "notFoundTitle": "Page not found",
+    "genericTitle": "Something went wrong",
+    "metaDescription": "This address does not match any page in the portfolio.",
+    "statusFallback": "Error",
+    "heading": "Page {missing}",
+    "missing": "not found",
+    "body": "This address does not match any page.",
+    "backHome": "Back to home"
+  },
+  "seo": {
+    "jobTitle": "Developer and creative"
+  },
+  "worlds": {
+    "web": {
+      "kicker": "Web development"
+    },
+    "data": {
+      "kicker": "Data analysis"
+    },
+    "design": {
+      "kicker": "Graphic design"
+    },
+    "photo": {
+      "kicker": "Photography"
+    }
   }
 }

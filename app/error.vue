@@ -3,36 +3,39 @@ import type { NuxtError } from '#app'
 
 const props = defineProps<{ error: NuxtError }>()
 
-useLocale()
+const { t } = useLocale()
 
 const title = computed(() =>
-  props.error.statusCode === 404 ? 'Page introuvable' : 'Une erreur est survenue',
+  props.error.statusCode === 404 ? t('error.notFoundTitle') : t('error.genericTitle'),
 )
+const description = computed(() => t('error.metaDescription'))
 
 useSeoMeta({
   title,
-  description: 'Cette adresse ne correspond à aucune page du portfolio.',
+  description,
   ogTitle: title,
-  ogDescription: 'Cette adresse ne correspond à aucune page du portfolio.',
+  ogDescription: description,
 })
 </script>
 
 <template>
   <div class="theme-paper min-h-screen bg-canvas text-ink">
-    <a href="#contenu" class="skip-link font-sans text-sm font-medium">Aller au contenu</a>
+    <a href="#contenu" class="skip-link font-sans text-sm font-medium">{{ t('a11y.skip') }}</a>
     <main id="contenu" class="mx-auto flex min-h-screen max-w-page flex-col justify-center px-6 py-24">
       <p class="font-sans text-small font-medium uppercase text-muted">
-        {{ error.statusCode || 'Erreur' }}
+        {{ error.statusCode || t('error.statusFallback') }}
       </p>
-      <h1 class="mt-4 max-w-3xl font-serif text-h1 font-light">
-        Page <span class="italic">introuvable</span>
-      </h1>
+      <i18n-t keypath="error.heading" tag="h1" class="mt-4 max-w-3xl font-serif text-h1 font-light">
+        <template #missing>
+          <span class="italic">{{ t('error.missing') }}</span>
+        </template>
+      </i18n-t>
       <p class="mt-6 max-w-xl font-sans text-body text-muted">
-        Cette adresse ne correspond à aucune page.
+        {{ t('error.body') }}
       </p>
       <div class="mt-10 flex flex-wrap gap-3">
-        <Button to="/">Retour à l'accueil</Button>
-        <Button to="/projets" variant="ghost">Voir les projets</Button>
+        <Button to="/">{{ t('error.backHome') }}</Button>
+        <Button to="/projets" variant="ghost">{{ t('common.viewProjects') }}</Button>
       </div>
     </main>
   </div>
