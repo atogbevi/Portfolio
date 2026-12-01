@@ -25,3 +25,6 @@ logs
 
 # Originals and unused media kept off the static site
 _source-assets/
+
+# Local French snapshot used to check i18n did not change the copy
+tmp/
