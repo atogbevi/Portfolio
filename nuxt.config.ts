@@ -49,7 +49,8 @@ export default defineNuxtConfig({
       alwaysRedirect: false,
       fallbackLocale: 'fr',
     },
-    baseUrl: 'https://atogbevi.github.io/Portfolio',
+    // Localized paths already include app.baseURL (`/Portfolio/`).
+    baseUrl: 'https://atogbevi.github.io',
   },
   components: [
     {

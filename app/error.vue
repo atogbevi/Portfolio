@@ -4,6 +4,16 @@ import type { NuxtError } from '#app'
 const props = defineProps<{ error: NuxtError }>()
 
 const { t } = useLocale()
+const i18nHead = useLocaleHead({
+  lang: false,
+  dir: false,
+  seo: { canonicalQueries: ['monde'] },
+})
+
+useHead(() => ({
+  link: i18nHead.value.link,
+  meta: i18nHead.value.meta,
+}))
 
 const title = computed(() =>
   props.error.statusCode === 404 ? t('error.notFoundTitle') : t('error.genericTitle'),

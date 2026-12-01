@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { site } from '~/data/site'
 
-const { t } = useLocale()
+const { t, locale } = useLocale()
 
 const personJson = computed(() => JSON.stringify({
   '@context': 'https://schema.org',
@@ -11,6 +11,8 @@ const personJson = computed(() => JSON.stringify({
   email: site.email,
   telephone: site.phoneTel,
   jobTitle: t('seo.jobTitle'),
+  description: t('home.description'),
+  inLanguage: locale.value,
   worksFor: {
     '@type': 'Organization',
     name: site.studio,

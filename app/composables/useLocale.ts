@@ -119,10 +119,6 @@ export function useLocale() {
     },
   })
 
-  useSeoMeta({
-    ogLocale: () => (locale.value === 'en' ? 'en_US' : 'fr_FR'),
-  })
-
   return {
     t,
     locale,

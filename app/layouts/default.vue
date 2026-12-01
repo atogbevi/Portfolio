@@ -1,6 +1,11 @@
 <script setup lang="ts">
 const route = useRoute()
 const { t, announcement } = useLocale()
+const i18nHead = useLocaleHead({
+  lang: false,
+  dir: false,
+  seo: { canonicalQueries: ['monde'] },
+})
 const isDark = computed(() => route.meta.theme === 'dark')
 
 useHead({
@@ -8,6 +13,10 @@ useHead({
     class: computed(() => isDark.value ? 'theme-dark' : 'theme-paper'),
   },
 })
+useHead(() => ({
+  link: i18nHead.value.link,
+  meta: i18nHead.value.meta,
+}))
 </script>
 
 <template>
