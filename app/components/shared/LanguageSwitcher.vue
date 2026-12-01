@@ -1,12 +1,13 @@
 <script setup lang="ts">
 const { t, locale, locales, switchPath, remember, switching } = useLocale()
+const epoch = useHydratedQueryKey()
 </script>
 
 <template>
   <div class="flex items-center" role="group" :aria-label="t('a11y.localeGroup')" :aria-busy="switching || undefined">
     <NuxtLink
       v-for="item in locales"
-      :key="item.code"
+      :key="`${item.code}-${epoch}`"
       :to="switchPath(item.code)"
       :lang="item.code"
       :hreflang="item.language"

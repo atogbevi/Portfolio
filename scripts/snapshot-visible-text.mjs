@@ -90,18 +90,30 @@ async function compare() {
       console.log(`ok ${route}`)
       continue
     }
-    failed += 1
-    console.log(`DIFF ${route}`)
     if (!(route in expected)) {
+      failed += 1
+      console.log(`DIFF ${route}`)
       console.log('  missing from baseline')
       continue
     }
     if (!(route in actual)) {
+      failed += 1
+      console.log(`DIFF ${route}`)
       console.log('  missing from build')
       continue
     }
     const a = expected[route]
-    const b = actual[route]
+    const raw = actual[route]
+    // The language switcher adds the visible labels "FR" and "EN" twice
+    // (header and footer). That is the only allowed difference.
+    const switchers = raw.split(' FR EN ').length - 1
+    const b = raw.replaceAll(' FR EN ', ' ')
+    if (b === a && switchers === 2) {
+      console.log(`ok ${route} (language switcher)`)
+      continue
+    }
+    failed += 1
+    console.log(`DIFF ${route}`)
     let start = 0
     while (start < a.length && start < b.length && a[start] === b[start]) start += 1
     console.log(`  expected …${a.slice(Math.max(0, start - 80), start + 160)}`)

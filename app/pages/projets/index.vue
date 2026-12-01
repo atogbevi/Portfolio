@@ -35,6 +35,7 @@ usePageSeo({
 })
 
 const caseStudyCount = computed(() => allProjects.value.filter(hasCaseStudy).length)
+const epoch = useHydratedQueryKey()
 </script>
 
 <template>
@@ -53,7 +54,7 @@ const caseStudyCount = computed(() => allProjects.value.filter(hasCaseStudy).len
       <div class="mt-10 flex flex-wrap gap-2" role="group" :aria-label="t('projectsIndex.filterGroup')">
         <button
           v-for="filter in filters"
-          :key="filter.id"
+          :key="`${filter.id}-${epoch}`"
           type="button"
           class="rounded-full border px-4 py-2 font-sans text-sm transition-colors duration-fast ease-standard"
           :class="active === filter.id ? 'border-accent bg-accent text-onAccent' : 'border-line text-ink hover:border-ink'"
