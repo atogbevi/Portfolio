@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { hasCaseStudy, projects } from '~/data/projects'
+import { hasCaseStudy } from '~/data/projects'
 import { visibleWorlds } from '~/data/worlds'
 
 definePageMeta({ theme: 'dark' })
 
 const route = useRoute()
 const { t, localePath } = useLocale()
+const allProjects = useProjects()
 
 const filters = computed(() => [
   { id: 'tous', label: t('projectsIndex.filterAll') },
@@ -20,8 +21,8 @@ const active = computed(() => {
 })
 
 const filtered = computed(() => {
-  if (active.value === 'tous') return projects
-  return projects.filter(project => project.world === active.value)
+  if (active.value === 'tous') return allProjects.value
+  return allProjects.value.filter(project => project.world === active.value)
 })
 
 function hrefFor(id: string) {
@@ -33,7 +34,7 @@ usePageSeo({
   description: () => t('projectsIndex.description'),
 })
 
-const caseStudyCount = computed(() => projects.filter(hasCaseStudy).length)
+const caseStudyCount = computed(() => allProjects.value.filter(hasCaseStudy).length)
 </script>
 
 <template>

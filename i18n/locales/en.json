@@ -100,5 +100,485 @@
       "kicker": "Photography",
       "badge": "Photo"
     }
+  },
+  "projects": {
+    "economie-numerique-togo": {
+      "title": "Atlas of Togo's digital economy",
+      "alternateTitle": "Diagnosis of access to telecommunications and digital services",
+      "tagline": "Where is access to digital services missing in Togo? A diagnosis by prefecture and by canton, built from open data.",
+      "summary": "Where is access to digital services missing in Togo? A diagnosis by prefecture and by canton, built from open data.",
+      "date": "September 2026",
+      "role": "Togo AI Lab · Digital economy data challenge (Challenge 1) · September 2026 · Individual project (data, dashboard, report)",
+      "context": [
+        "In Togo, people send money and pay with their phone through mobile money. That depends on agents based in towns and villages, and on Togocom and Moov branches.",
+        "The challenge question was simple: are these services available to everyone, or concentrated in a few places? To answer it, I combined open data (branches, data centers, nearly 20,000 mobile money agents) with the 2022 census (8,095,498 inhabitants), then drew priorities for action from that."
+      ],
+      "kpis": [
+        {
+          "value": "58%",
+          "label": "of the 93 recorded sites (branches and data centers) are in the Maritime region alone, the region of Lomé"
+        },
+        {
+          "value": "×12.7",
+          "label": "gap in mobile money points per 10,000 inhabitants between Tchaoudjo (58.7) and Kpendjal (4.6)"
+        },
+        {
+          "value": "12 of 39",
+          "label": "prefectures with no recorded site"
+        },
+        {
+          "value": "59.5 km",
+          "label": "between the most isolated canton (Mandouri) and the nearest access point"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Audit the data.",
+          "text": "Six files, checked before any analysis: duplicates, an empty file, “Nsp” values (does not know), and braces left over from the export."
+        },
+        {
+          "title": "Build a clean pipeline.",
+          "text": "Cleaning, joins, and calculations are done once upstream (pandas, GeoPandas), then exported as Parquet and GeoJSON. The dashboard only reads those tables, which makes it fast and reproducible."
+        },
+        {
+          "title": "Design the indicators.",
+          "text": "Four readings, each based on a single measured variable, with no composite score:\n\nthe distribution of sites by region;\nmobile money points per 10,000 inhabitants, by prefecture;\nthe link between population and number of sites (correlation r = 0.935);\nthe distance to the nearest access point, by canton.\n\nFor that last one, I did not have canton boundaries. I approximated each canton's center by the average position of its mobile money agents, then measured (in meters, UTM 31N projection) the distance to the nearest active access point. The cantons are then ranked into four equal groups."
+        },
+        {
+          "title": "Design the dashboard.",
+          "text": "Seven pages, with one concluding sentence per page. The interpretation texts are calculated from the data, and each complex chart has a “?” button that explains how to read it."
+        },
+        {
+          "title": "Write the recommendations.",
+          "text": "Five recommendations, each linked to the figure that supports it."
+        }
+      ],
+      "challenges": [
+        {
+          "problem": "A file that counted every branch twice\n\nthe “Telecom” file (90 rows) was the exact merge of the Togocom (62) and Moov (28) files.",
+          "solution": "a row-by-row check, then only one of the two sets kept. Otherwise every total was doubled."
+        },
+        {
+          "problem": "Lomé flattened the heat map\n\nwith the raw number of agents, Lomé (32.9% of agents) was the only visible area.",
+          "solution": "I compared three weightings. The logarithm made Kara look almost as “hot” as Lomé (94%), even though it accounts for 6.4% of agents. I kept the square root (Kara at 61%), which reveals the secondary hubs without erasing the real gap."
+        },
+        {
+          "problem": "No network coverage data\n\nimpossible to measure the phone signal.",
+          "solution": "a distance-to-a-physical-access-point indicator, named for what it measures, with the limitation shown at the top of the relevant page."
+        },
+        {
+          "problem": "An empty CANAL+ file\n\nno rows in the open data.",
+          "solution": "the absence is shown (“0 branches recorded”), not hidden, and the fifth recommendation asks for that census."
+        }
+      ],
+      "lessons": [
+        "Missing data is a result, not a hole to hide.",
+        "A visualization choice changes what you think you are reading: several options have to be tested, and the real proportions checked again.",
+        "An indicator should be named for what it measures, not for what one would have liked to measure."
+      ],
+      "limits": [
+        "Measuring the radio coverage of the cellular network.",
+        "Calculating a density per km² (no administrative boundaries).",
+        "Diagnosing the CANAL+ network."
+      ],
+      "next": [
+        "The official boundaries of the 39 prefectures and 372 cantons.",
+        "Coverage data by operator.",
+        "Regular updates of the sources, to follow how the network changes."
+      ]
+    },
+    "acces-electricite-togo": {
+      "title": "Electricity, clean energy, and forests in Togo, a cross-reading",
+      "tagline": "Can Togo's rural areas be electrified without pushing the forests back?",
+      "summary": "Togo wants to electrify its rural areas by 2030 without exhausting its forests, since most households cook with wood and charcoal.",
+      "date": "August 2026",
+      "role": "Data analysis, dashboard development, report writing.",
+      "context": [
+        "Togo wants to guarantee access to electricity for everyone by 2030. Towns are well served, rural areas much less so. In 2017, 89.4% of households cooked mainly with wood or charcoal, which puts pressure on the forests.",
+        "This project answers a Togo AI Lab challenge. The lab regularly sets challenges around open data (public data that can be reused freely). From six datasets, I had to build an interactive dashboard and propose concrete directions: electrify villages, develop clean energy, and protect the forests."
+      ],
+      "kpis": [
+        {
+          "value": "71.5 points",
+          "label": "gap in access to electricity between towns and rural areas in 2022, compared with 38.1 in 1998"
+        },
+        {
+          "value": "87.7%",
+          "label": "of 2018 emissions come from agriculture and land, compared with 6.2% for energy"
+        },
+        {
+          "value": "51.8%",
+          "label": "of households cooked mainly with wood in 2017, compared with 48.2% in 2014"
+        },
+        {
+          "value": "53",
+          "label": "classified forests mapped, or 915 km², including 20 in the Plateaux region"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Gather the data.",
+          "text": "I brought together six datasets: World Bank indicators, greenhouse gas emissions (GHG, the gases that warm the climate), temperatures for 10 towns, and the outlines of classified forests (forests protected by an official status)."
+        },
+        {
+          "title": "Clean and prepare.",
+          "text": "I prepared the data in Python, in a process called ETL (extract, transform, load). The results are stored in compact files (Parquet for tables, GeoJSON for maps) that the dashboard only has to read."
+        },
+        {
+          "title": "Build the dashboard.",
+          "text": "With Streamlit (a Python tool for building data web apps), I made a home page and six topic pages, with filters and a French/English switch."
+        },
+        {
+          "title": "Cross the findings.",
+          "text": "I linked the results together and drew three recommendations from them: solar mini-grids, improved cookstoves, and closer monitoring of the most exposed forests."
+        },
+        {
+          "title": "Write the report.",
+          "text": "I summarized the approach, the results, and the limits in 10 slides."
+        }
+      ],
+      "challenges": [
+        {
+          "problem": "A misleading “renewable” indicator\n\nThe World Bank “renewable energy” indicator tracks, at 0.87 (correlation), the share of wood, charcoal, and waste that is burned.",
+          "solution": "I presented it as a reflection of dependence on wood, not of solar power."
+        },
+        {
+          "problem": "A file full of duplicates\n\n17,923 rows out of 81,446 (22%) were exact duplicates.",
+          "solution": "Strict duplicates removed, with no remaining value conflicts (63,523 rows kept)."
+        },
+        {
+          "problem": "Two “energy sectors” that cannot be compared\n\nThe full Energy sector (2.52 Mt CO2e in 2018) weighs about 12 times electricity generation alone (0.21 Mt).",
+          "solution": "An explicit note in the dashboard, and no addition of the two."
+        },
+        {
+          "problem": "Forests almost invisible on the map\n\n16 forests out of 53 (30%) have a calculated area under 0.1 km² (the smallest: 611 m²), probably a tracing error.",
+          "solution": "I flagged them, left them out of the ranking by size, and made them visible with minimum-size points."
+        }
+      ],
+      "lessons": [
+        "An indicator with a reassuring name can hide the opposite: I check its definition before concluding.",
+        "Energy accounts for only 6.2% of emissions: a climate strategy focused on it alone would leave out what matters most.",
+        "Two measurements do not make a trend: I show the year and the change, without drawing a curve."
+      ],
+      "limits": [
+        "No dataset goes down to village level: my recommendations stay regional.",
+        "The comparison between sectors rests on a single year (2018).",
+        "Cooking fuels and power cuts have only 2 measurements each (2014 and 2017; 2009 and 2016)."
+      ],
+      "next": [
+        "Add localized data for villages that are not electrified.",
+        "Have the forest outlines checked against an official source.",
+        "Cross temperatures and forests, which means linking each town to its region."
+      ]
+    },
+    "acces-eau-potable-togo": {
+      "title": "Diagnosis of access to drinking water in Togo",
+      "tagline": "Where should action come first so that access to drinking water in Togo holds over time?",
+      "summary": "How many villages in Togo still lack reliable water points, and where should investment come first?",
+      "date": "September 2026",
+      "role": "Data processing, dashboard, report.",
+      "context": [
+        "Togo AI Lab, a Togolese organization specialized in data, runs a challenge every 15 days. The idea is to build a dashboard and recommendations from open national data. This challenge was about drinking water: map the water points, follow their maintenance, and prioritize future works.",
+        "I combined five sources. COSO is a rural infrastructure project in northern Togo (218 microprojects). TdE is the organization that builds boreholes and water towers (67 works). Added to that are a flood risk index (FRI) by canton, the 2010 population, and water sales from 2018 to 2022. A canton is an administrative subdivision."
+      ],
+      "kpis": [
+        {
+          "value": "285",
+          "label": "water works recorded, including 153 placed on the map"
+        },
+        {
+          "value": "86.5%",
+          "label": "of works with no planned maintenance schedule in Savanes, compared with 0% in Kara"
+        },
+        {
+          "value": "151",
+          "label": "works whose flood risk is taken from their exact position"
+        },
+        {
+          "value": "28",
+          "label": "cantons ranked by a priority score, with Boadé first (0.74)"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Clean and locate.",
+          "text": "I extracted region, canton, and village from a hierarchical text field. I separated the works that can be placed on a map from those that can only be used in statistics."
+        },
+        {
+          "title": "Cross with flood risk.",
+          "text": "Each work received the risk value of the 1 km cell where it sits. The thresholds come from the quartiles of the country's 388 cantons."
+        },
+        {
+          "title": "Measure maintenance and population pressure.",
+          "text": "Maintenance risk is the share of works with no maintenance plan. Population pressure is the number of inhabitants per recorded work, by region."
+        },
+        {
+          "title": "Build a priority score.",
+          "text": "Three indicators are scaled between 0 and 1, then simply averaged. I did not apply weights, because I had no basis for justifying them."
+        },
+        {
+          "title": "Present the results.",
+          "text": "A five-page Streamlit dashboard and a ten-page PowerPoint report present the results. Each page restates the limits of the data."
+        }
+      ],
+      "challenges": [
+        {
+          "problem": "No breakdown or abandonment data exists in the sources.",
+          "solution": "I used the existence of a maintenance plan as a risk indicator, and presented it as such. It covers only COSO, because TdE does not have that field."
+        },
+        {
+          "problem": "132 of the 218 COSO works have no usable coordinates (59 empty, 73 at 0.0).",
+          "solution": "86 works are mapped. The other 132 stay in the statistics by region and by canton."
+        },
+        {
+          "problem": "My first risk thresholds, set by hand, classified no work as high risk.",
+          "solution": "I recalculated them from the quartiles of the 388 cantons. 32 works then move into high risk."
+        },
+        {
+          "problem": "The Plateaux region showed 1,375,165 inhabitants for 1 recorded work.",
+          "solution": "I left it off the chart and added an indicator of sufficient coverage. This ratio reflects missing data, not a proven shortage."
+        }
+      ],
+      "lessons": [
+        "A ratio only means something if the data coverage allows it.",
+        "The risk taken at the work's position qualifies the canton's risk. The maximum is 0.645 by canton, compared with 0.167 for the works.",
+        "Checking each step (thresholds, joins, samples) avoided several misleading conclusions."
+      ],
+      "limits": [
+        "Maintenance risk is an indirect indicator, not a breakdown rate.",
+        "COSO covers the North and TdE almost only the Maritime region (65 works out of 67). The score concerns only 28 cantons out of 388.",
+        "No canton in the Maritime region can appear in the score, for lack of maintenance data.",
+        "The official population dates from 2010. It is compared with more recent works.",
+        "Water sales are national and cannot be tied to specific works."
+      ],
+      "next": [
+        "Obtain breakdown data or the real condition of the works.",
+        "Add sources covering the Plateaux and the Maritime region.",
+        "Update the population with more recent data."
+      ]
+    },
+    "health-map": {
+      "title": "HealthMap — Mapping health actors and infrastructure in Togo",
+      "tagline": "How can health data in Togo be made easier to explore, compare, and understand?",
+      "summary": "Search and filter pharmacies, laboratories, and HealthTech actors, and explore how they are spread by area.",
+      "role": "Design, web development, and data processing.",
+      "context": [
+        "HealthMap TG is a web platform I designed to explore the actors and infrastructure linked to health in Togo. The project brings together data on pharmacies, laboratories, and some HealthTech actors, meaning companies and initiatives that use digital tools or technology in health.",
+        "I started from an observation: the available data is scattered, and its format is not always directly usable. I therefore worked on the interface, the structure of the data, its cleaning, and its integration into a geolocated database."
+      ],
+      "kpis": [
+        {
+          "value": "1,228",
+          "label": "pharmacies present in the processed dataset"
+        },
+        {
+          "value": "11",
+          "label": "columns analyzed and structured in the pharmacies dataset"
+        },
+        {
+          "value": "2",
+          "label": "geospatial datasets processed"
+        },
+        {
+          "value": "1",
+          "label": "dashboard for exploring the data by category and area"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Identify the data.",
+          "text": "I looked for open data sources that could document the health sector in Togo. The main source used is GEODATA Togo, a national geographic data platform that makes it possible to view and download data on the country's infrastructure."
+        },
+        {
+          "title": "Clean and structure.",
+          "text": "I used Python and Pandas, a Python library for working with tabular data, to analyze the files, normalize the values, and handle missing data. For the geographic data, I extracted latitude/longitude coordinates from the geometries provided in the source files."
+        },
+        {
+          "title": "Prepare the database.",
+          "text": "I structured the data in PostgreSQL, a relational database management system, through Supabase, which provides a PostgreSQL database and backend services. The information was organized around entities such as name, category, commune, prefecture, services, and geographic coordinates."
+        },
+        {
+          "title": "Build the interface.",
+          "text": "I developed the platform with Nuxt 3, a framework based on Vue.js for building web applications, and Tailwind CSS for the interface. The interface makes it possible to search, filter, and look up the recorded entities."
+        },
+        {
+          "title": "Add data exploration.",
+          "text": "I added a dashboard that shows how the entities are distributed by category and by geographic area. The charts are made with Chart.js, a JavaScript library for data visualization."
+        }
+      ],
+      "challenges": [
+        {
+          "problem": "Scattered data\n\nThe available information on health actors is not gathered in a single usable source.",
+          "solution": "I started by structuring several publicly available datasets in order to create a shared base for the platform."
+        },
+        {
+          "problem": "Raw data that is hard to use\n\nThe pharmacies file contained 1,228 rows and 11 columns, including missing values and geographic information stored as geometry.",
+          "solution": "I used Python and Pandas to clean the data, handle missing values, and turn the coordinates into a format the application can use directly."
+        },
+        {
+          "problem": "A need to read the data geographically\n\nKnowing the number of entities is not enough to understand how they are spread across the territory.",
+          "solution": "I kept the geographic coordinates and the administrative information, such as commune, canton, and prefecture, so the data can be analyzed by area."
+        },
+        {
+          "problem": "Little data available for some categories\n\nThe available open data does not yet cover pharmacies, laboratories, health facilities, and technology actors evenly.",
+          "solution": "I separated the data that is actually available from the information still to be collected, rather than filling in the missing data artificially."
+        }
+      ],
+      "lessons": [
+        "The quality of the data directly shapes the quality of the application. An effective search interface depends first on data that has been properly cleaned and structured.",
+        "A web project can become a data project. Processing the files, handling geographic coordinates, and analyzing distributions made up a large part of the work.",
+        "Geographic data adds another dimension to the information. Communes, cantons, prefectures, and coordinates make it possible to go beyond a simple list of actors."
+      ],
+      "limits": [
+        "The publicly available data does not yet fully cover every category of health actor and infrastructure.",
+        "Some of the information still needs to be collected, checked, and updated by hand."
+      ],
+      "next": [
+        "Add an advanced map view and spatial analysis to study the territorial distribution more closely.",
+        "Add a calculation of the distance between a user and the available health facilities.",
+        "Gradually enrich the database with more facilities and verified data sources."
+      ]
+    },
+    "sucu": {
+      "title": "SUCU — Intelligent University Guidance and Counseling System",
+      "alternateTitle": "Sucu - Intelligent university guidance",
+      "tagline": "How can each student be helped to find a path that fits them, while taking into account the training options available locally?",
+      "summary": "SUCU guides students in choosing their path, with psychometric models and a recommendation algorithm.",
+      "role": "Project design, definition of the guidance system, design of the recommendation model, and development of the platform.",
+      "context": [
+        "SUCU is a digital platform designed as part of my bachelor's thesis. It was designed to guide pupils and students in their university choices. The project grew out of a personal experience: after earning my baccalaureate, I myself struggled to choose a field of study. Because I was comfortable with several subjects and interested in them, the possible paths were many, and it was hard for me to identify the one that really fitted me. I often thought that structured support at that stage would have saved me time, energy, and some of the stress tied to that decision.",
+        "This difficulty is not isolated. Many students start a path without having explored their interests, their aptitudes, or the different possibilities open to them enough. Some discover after several semesters that their course does not match their expectations and have to consider changing direction, with the consequences that can have on their path, their time, and their money.",
+        "Another observation concerns existing guidance tools. Some international tests and platforms offer useful ways to understand one's profile better, but their recommendations do not necessarily take the realities of the Togolese context into account, or, more broadly, local educational environments. The fields of study they suggest, the institutions they list, and the paths they describe can be far from the concrete options open to students where they live.",
+        "That is the perspective from which I imagined SUCU: a solution that combines analysis of the individual profile with knowledge of the training options available locally. The platform relies on a 27-question questionnaire exploring three dimensions: vocational interests through the RIASEC model, some personality traits according to the Big Five model, and cognitive aptitudes. The answers are then processed by a weighted-score recommendation system that relates the user's profile to reference profiles associated with fields of study.",
+        "The aim is not limited to suggesting tracks. SUCU also aims to bring the recommendations closer to the matching institutions and training programs, so that a reflection on guidance becomes concrete paths to explore."
+      ],
+      "kpis": [
+        {
+          "value": "27",
+          "label": "questions in the guidance questionnaire"
+        },
+        {
+          "value": "3",
+          "label": "dimensions explored: RIASEC, Big Five, and cognitive aptitudes"
+        },
+        {
+          "value": "10",
+          "label": "fields of study represented in the initial data"
+        },
+        {
+          "value": "7",
+          "label": "institutions included in the initial reference set"
+        },
+        {
+          "value": "10",
+          "label": "training programs listed in the initial data"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Identify the problem and define the approach.",
+          "text": "The project started from a real difficulty I met in my own guidance path after the baccalaureate. I then widened that reflection to the difficulties other students can meet. I also took into account the limits of international guidance tools when it comes to proposing paths and institutions adapted to local realities. That reflection defined an approach that combines self-knowledge and exploration of the local training offer."
+        },
+        {
+          "title": "Design the guidance questionnaire.",
+          "text": "I designed a 27-question questionnaire organized around three complementary dimensions. The RIASEC model explores six interest types: Realistic, Investigative, Artistic, Social, Enterprising, and Conventional. The Big Five model explores five broad personality traits. Finally, a series of aptitude questions offers a few exercises in logic, reasoning, and comprehension. The aim is to build a fuller picture of the user's profile, without reducing their guidance to a single criterion."
+        },
+        {
+          "title": "Design the recommendation system.",
+          "text": "Given the limited availability of training data that was reliable enough, I chose an approach based on weighted scores rather than a supervised machine learning model. The principle is to compare the user's results with reference profiles defined for the different fields of study. The assessed dimensions then contribute to an overall compatibility score. This approach keeps the recommendation logic explainable, and its criteria can be examined and adjusted."
+        },
+        {
+          "title": "Structure the reference data.",
+          "text": "I organized the data the system needs: questions, calculation parameters (keymap), fields of study, institutions, and training programs. This information is the reference set that makes it possible to process the answers, calculate the recommendations, and prepare the link between the suggested fields and the available training options."
+        },
+        {
+          "title": "Develop the API and the business logic.",
+          "text": "The backend is built with Python and FastAPI, a framework for developing APIs. It handles the processing of the answers, the calculation logic, and the recommendation system. MongoDB is used to store the project data. This architecture separates the business processing from the user interface and makes it easier for them to communicate."
+        },
+        {
+          "title": "Build the user interface.",
+          "text": "The frontend is developed with Nuxt 3 and Vue.js, with Tailwind CSS for the interface. The user experience is built around a progressive path: answer the questionnaire, get an analysis of one's profile, and discover fields of study that may fit. The aim is to make the tool accessible and understandable, even for users with no particular knowledge of psychometrics or computing."
+        }
+      ],
+      "challenges": [
+        {
+          "problem": "Guidance made difficult by many possibilities\n\nSome students have interests and ease in several subjects, which makes choosing a track especially complex.",
+          "solution": "I designed an approach that takes several dimensions of the individual profile into account, in order to propose guidance paths that are more structured than a simple selection based on favorite subjects or school results."
+        },
+        {
+          "problem": "Guidance tools that are not always adapted to the local context\n\nInternational tests can offer interesting recommendations without necessarily taking into account the tracks, institutions, and training paths available in Togo.",
+          "solution": "I included the local dimension from the design of the project, with the aim of building a reference set of institutions and training programs available in the educational environment being targeted."
+        },
+        {
+          "problem": "A lack of training data\n\nThe limited availability of data that was numerous and reliable enough was an obstacle to using a supervised machine learning model.",
+          "solution": "I chose a recommendation system based on weighted scores and reference profiles. This approach makes it possible to build a first system whose calculation criteria are explicit and adjustable."
+        },
+        {
+          "problem": "Profile dimensions that are hard to compare\n\nVocational interests, personality traits, and cognitive aptitudes are measured differently and cannot be compared directly.",
+          "solution": "I structured the results by dimension so they can be processed separately, then brought into a scoring system based on normalization and weighting."
+        },
+        {
+          "problem": "Turning a recommendation into a concrete possibility\n\nIdentifying a relevant field of study is not enough if the student does not know where to follow the training or which programs are available.",
+          "solution": "I planned a reference set that links fields of study to institutions and training programs, so the recommendations sit closer to concrete academic possibilities."
+        }
+      ],
+      "lessons": [
+        "A relevant technology project can start from a personal experience. A difficulty one has lived through can become the starting point of a wider reflection, provided the needs of other users are identified and a fitting response is built.",
+        "A recommendation system is not just the choice of an algorithm. Defining the criteria, structuring the data, and building the reference profiles play just as important a role in how relevant the results are.",
+        "Explainability is essential in a decision-support tool. The user should be able to understand the criteria that contribute to a recommendation, rather than receive a result with no justification.",
+        "Adaptation to the context of use matters as much as the technology used. A guidance tool has to take into account not only the user's profile, but also the training options they can actually access.",
+        "Results from a psychometric questionnaire must be interpreted with care. They are useful indications for reflection, but they determine neither a person's abilities nor their academic future."
+      ],
+      "limits": [
+        "The system's reference profiles and weights still need validation and adjustment based on documented work and user feedback.",
+        "The questionnaire is designed as a guidance aid and is not a professionally validated psychometric instrument.",
+        "The initial reference set of institutions and programs does not yet cover all of the training offer available in Togo.",
+        "The relevance and stability of the recommendations still need to be studied with a larger sample of users.",
+        "The quality of the recommendations also depends on keeping the information about institutions and training programs up to date and reliable."
+      ],
+      "next": [
+        "Evaluate the recommendation system with a larger sample of pupils and students, in order to study how consistent the results are and to improve the reference profiles.",
+        "Enrich the reference set of institutions and training programs in Togo, then study extending it to other countries in the sub-region.",
+        "Improve the explainability of the results by showing the profile dimensions that contributed to each recommendation.",
+        "Evolve the questionnaire and the scoring model from validation work, documentary research, and feedback from use.",
+        "Develop the support features further so users can compare paths and explore the training options linked to the recommendations."
+      ]
+    },
+    "icy-kangaroo": {
+      "title": "Icy Kangaroo",
+      "tagline": "UI Design",
+      "summary": "UI Design",
+      "role": "UI Design"
+    },
+    "carte-de-mariage": {
+      "title": "Wedding card",
+      "tagline": "UI Design",
+      "summary": "UI Design",
+      "role": "UI Design"
+    },
+    "ustudi": {
+      "title": "Ustudi",
+      "tagline": "UI Design",
+      "summary": "UI Design",
+      "role": "UI Design"
+    },
+    "kizo": {
+      "title": "KIZO",
+      "tagline": "Media Post",
+      "summary": "Media Post",
+      "role": "Media Post"
+    },
+    "bot-coin": {
+      "title": "Bot-Coin",
+      "tagline": "Sticker Design",
+      "summary": "Sticker Design",
+      "role": "Sticker Design"
+    },
+    "shoppy": {
+      "title": "Shoppy",
+      "tagline": "Advertising visual",
+      "summary": "Advertising visual",
+      "role": "Advertising visual"
+    }
   }
 }

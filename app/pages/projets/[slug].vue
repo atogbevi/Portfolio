@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { hasCaseStudy, projects } from '~/data/projects'
+import { hasCaseStudy } from '~/data/projects'
 
 definePageMeta({ theme: 'dark' })
 
 const route = useRoute()
+const allProjects = useProjects()
 
 const slug = computed(() => {
   const param = route.params.slug
   return Array.isArray(param) ? param[0] : String(param ?? '')
 })
 
-const project = computed(() => projects.find(item => item.slug === slug.value) ?? null)
+const project = computed(() => allProjects.value.find(item => item.slug === slug.value) ?? null)
 
 if (import.meta.server && !project.value) {
   const event = useRequestEvent()
@@ -41,7 +42,7 @@ const actions = computed(() => {
 })
 
 const position = computed(() => {
-  const studies = projects.filter(hasCaseStudy)
+  const studies = allProjects.value.filter(hasCaseStudy)
   const index = studies.findIndex(item => item.slug === project.value?.slug)
   if (index < 0) return ''
   return `${String(index + 1).padStart(2, '0')} / ${String(studies.length).padStart(2, '0')}`
@@ -67,9 +68,9 @@ const toc = computed(() => {
 const nextProject = computed(() => {
   const current = project.value
   if (!current) return null
-  const index = projects.findIndex(item => item.slug === current.slug)
+  const index = allProjects.value.findIndex(item => item.slug === current.slug)
   if (index < 0) return null
-  return projects.slice(index + 1).find(hasCaseStudy) ?? null
+  return allProjects.value.slice(index + 1).find(hasCaseStudy) ?? null
 })
 
 const progress = ref(0)

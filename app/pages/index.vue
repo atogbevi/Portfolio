@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { projects } from '~/data/projects'
-
 const { t } = useLocale()
+const allProjects = useProjects()
 
 const featuredSlugs = [
   'economie-numerique-togo',
@@ -10,10 +9,10 @@ const featuredSlugs = [
   'acces-electricite-togo',
 ]
 
-const featuredProjects = featuredSlugs.flatMap((slug) => {
-  const project = projects.find(item => item.slug === slug)
+const featuredProjects = computed(() => featuredSlugs.flatMap((slug) => {
+  const project = allProjects.value.find(item => item.slug === slug)
   return project ? [project] : []
-})
+}))
 
 usePageSeo({
   title: () => t('home.title'),
