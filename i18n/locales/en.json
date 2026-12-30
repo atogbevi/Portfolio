@@ -448,6 +448,92 @@
         "Update the population with more recent data."
       ]
     },
+    "homegate": {
+      "title": "HOMEGATE — Voice reception for visitors",
+      "tagline": "How can a visitor be welcomed and leave a message when nobody is home?",
+      "summary": "Kora, a voice assistant, welcomes the visitor, rephrases their message, and saves it for the residents.",
+      "role": "Design, full-stack development, and integration of AI services.",
+      "context": [
+        "HOMEGATE is a web application that welcomes visitors. When the residents are away, the visitor rings and Kora, the voice assistant, offers to take a message.",
+        "The visitor speaks, Kora rephrases what she understood and asks for confirmation. The residents then find the visit on a dashboard."
+      ],
+      "kpis": [
+        {
+          "value": "4",
+          "label": "pieces of information extracted from the message: visitor, person sought, reason, and message"
+        },
+        {
+          "value": "6",
+          "label": "states that drive the conversation, from greeting to saving"
+        },
+        {
+          "value": "3",
+          "label": "AI services: transcription, analysis, and speech synthesis"
+        },
+        {
+          "value": "0",
+          "label": "AI models to load on the server"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Frame the conversation.",
+          "text": "I described the journey as states: greeting, consent, message, confirmation, then saving or declining."
+        },
+        {
+          "title": "Understand the message.",
+          "text": "The voice is transcribed with Whisper, then Gemini extracts the useful information and writes a summary to confirm, without inventing what is missing."
+        },
+        {
+          "title": "Give Kora a voice.",
+          "text": "Replies are read with Gemini speech synthesis, and the avatar animates depending on whether Kora is speaking, listening, or getting ready."
+        },
+        {
+          "title": "Build the interfaces.",
+          "text": "With React and Tailwind CSS, I developed a doorbell screen and a dashboard with search and sorting."
+        },
+        {
+          "title": "Prepare for production.",
+          "text": "The frontend is deployed on Vercel, the FastAPI backend is prepared for Render, and visits are stored in PostgreSQL through Supabase."
+        }
+      ],
+      "challenges": [
+        {
+          "problem": "Models that were too heavy\n\nThe voice models loaded locally did not suit free hosting limited to 512 MB.",
+          "solution": "I replaced local transcription and synthesis with APIs, which also makes a connected device possible as a client."
+        },
+        {
+          "problem": "A voice rejected by the API\n\nSpeech synthesis returned an error because the request went to an API version that did not accept it.",
+          "solution": "I added error logging, found the cause, and explicitly requested version v1beta."
+        },
+        {
+          "problem": "Lips ahead of the voice\n\nThe avatar started talking before the sound was ready.",
+          "solution": "The animation now starts when the audio actually plays."
+        }
+      ],
+      "lessons": [
+        "A voice conversation is more reliable when each step is an explicit state.",
+        "Asking for confirmation avoids saving a misunderstood message.",
+        "Hosting constraints shape technical choices from the start."
+      ],
+      "limits": [
+        "The dashboard does not require authentication yet.",
+        "Free-tier quotas limit the number of visits per day."
+      ],
+      "next": [
+        "Protect access to the dashboard.",
+        "Notify residents of each new visit.",
+        "Connect HOMEGATE to a smart doorbell."
+      ],
+      "gallery": [
+        {
+          "caption": "Kora asks for the visitor's consent before taking a message."
+        },
+        {
+          "caption": "The residents' dashboard (demo data)."
+        }
+      ]
+    },
     "health-map": {
       "title": "HealthMap — Mapping health actors and infrastructure in Togo",
       "tagline": "How can health data in Togo be made easier to explore, compare, and understand?",

@@ -115,6 +115,34 @@ export const projects: ProjectStructure[] = [
     }
   },
   {
+    "slug": "homegate",
+    "world": "web",
+    "cover": "images/websites/homegate/sonnette.png",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "FastAPI",
+      "Python",
+      "Gemini",
+      "Whisper (Groq)",
+      "PostgreSQL",
+      "Supabase"
+    ],
+    "links": {
+      "demo": "https://homegate-one.vercel.app/",
+      "code": "https://github.com/atogbevi/Homegate"
+    },
+    "gallery": [
+      {
+        "src": "images/websites/homegate/consentement.png"
+      },
+      {
+        "src": "images/websites/homegate/tableau-de-bord.png"
+      }
+    ]
+  },
+  {
     "slug": "health-map",
     "world": "web",
     "cover": "images/websites/project3.png",
