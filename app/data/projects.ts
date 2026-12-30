@@ -130,8 +130,7 @@ export const projects: ProjectStructure[] = [
       "Supabase"
     ],
     "links": {
-      "demo": "https://homegate-one.vercel.app/",
-      "code": "https://github.com/atogbevi/Homegate"
+      "demo": "https://homegate-one.vercel.app/"
     },
     "gallery": [
       {
