@@ -348,5 +348,80 @@
       }
     ],
     "fallback": "images/opt/photo2-1024.webp"
+  },
+  "images/websites/homegate/sonnette.png": {
+    "width": 1600,
+    "height": 1000,
+    "avif": [
+      {
+        "src": "images/opt/websites-homegate-sonnette-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/websites-homegate-sonnette-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/websites-homegate-sonnette-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/websites-homegate-sonnette-1600.webp",
+        "width": 1600
+      }
+    ],
+    "fallback": "images/opt/websites-homegate-sonnette-1600.webp"
+  },
+  "images/websites/homegate/consentement.png": {
+    "width": 1600,
+    "height": 1000,
+    "avif": [
+      {
+        "src": "images/opt/websites-homegate-consentement-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/websites-homegate-consentement-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/websites-homegate-consentement-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/websites-homegate-consentement-1600.webp",
+        "width": 1600
+      }
+    ],
+    "fallback": "images/opt/websites-homegate-consentement-1600.webp"
+  },
+  "images/websites/homegate/tableau-de-bord.png": {
+    "width": 1600,
+    "height": 1000,
+    "avif": [
+      {
+        "src": "images/opt/websites-homegate-tableau-de-bord-800.avif",
+        "width": 800
+      },
+      {
+        "src": "images/opt/websites-homegate-tableau-de-bord-1600.avif",
+        "width": 1600
+      }
+    ],
+    "webp": [
+      {
+        "src": "images/opt/websites-homegate-tableau-de-bord-800.webp",
+        "width": 800
+      },
+      {
+        "src": "images/opt/websites-homegate-tableau-de-bord-1600.webp",
+        "width": 1600
+      }
+    ],
+    "fallback": "images/opt/websites-homegate-tableau-de-bord-1600.webp"
   }
 }

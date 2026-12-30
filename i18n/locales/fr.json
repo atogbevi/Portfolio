@@ -448,6 +448,92 @@
         "Actualiser la population avec des données plus récentes."
       ]
     },
+    "homegate": {
+      "title": "HOMEGATE — Accueil vocal des visiteurs",
+      "tagline": "Comment accueillir un visiteur et recueillir son message quand personne n'est à la maison ?",
+      "summary": "Kora, une assistante vocale, accueille le visiteur, reformule son message et l'enregistre pour les occupants.",
+      "role": "Conception, développement full stack et intégration des services d'IA.",
+      "context": [
+        "HOMEGATE est une application web d'accueil des visiteurs. Quand les occupants sont absents, le visiteur sonne et Kora, l'assistante vocale, lui propose de laisser un message.",
+        "Le visiteur parle, Kora reformule ce qu'elle a compris et demande confirmation. Les occupants retrouvent ensuite la visite sur un tableau de bord."
+      ],
+      "kpis": [
+        {
+          "value": "4",
+          "label": "informations extraites du message : visiteur, personne recherchée, motif et message"
+        },
+        {
+          "value": "6",
+          "label": "états pour piloter la conversation, de l'accueil à l'enregistrement"
+        },
+        {
+          "value": "3",
+          "label": "services d'IA : transcription, analyse et synthèse vocale"
+        },
+        {
+          "value": "0",
+          "label": "modèle d'IA à charger sur le serveur"
+        }
+      ],
+      "steps": [
+        {
+          "title": "Cadrer la conversation.",
+          "text": "J'ai décrit le parcours sous forme d'états : accueil, consentement, message, confirmation, puis enregistrement ou refus."
+        },
+        {
+          "title": "Comprendre le message.",
+          "text": "La voix est transcrite avec Whisper, puis Gemini extrait les informations utiles et rédige un résumé à faire confirmer, sans inventer ce qui manque."
+        },
+        {
+          "title": "Donner une voix à Kora.",
+          "text": "Les réponses sont lues avec la synthèse vocale de Gemini, et l'avatar s'anime selon que Kora parle, écoute ou se prépare."
+        },
+        {
+          "title": "Construire les interfaces.",
+          "text": "J'ai développé avec React et Tailwind CSS un écran de sonnette et un tableau de bord avec recherche et tri."
+        },
+        {
+          "title": "Préparer la mise en ligne.",
+          "text": "Le frontend est déployé sur Vercel, le backend FastAPI est préparé pour Render et les visites sont stockées dans PostgreSQL via Supabase."
+        }
+      ],
+      "challenges": [
+        {
+          "problem": "Des modèles trop lourds\n\nLes modèles vocaux chargés localement ne convenaient pas à un hébergement gratuit limité à 512 Mo.",
+          "solution": "J'ai remplacé la transcription et la synthèse locales par des API, ce qui permet aussi d'envisager un objet connecté comme client."
+        },
+        {
+          "problem": "Une voix refusée par l'API\n\nLa synthèse vocale renvoyait une erreur parce que la requête partait vers une version de l'API qui ne l'acceptait pas.",
+          "solution": "J'ai ajouté la journalisation des erreurs, identifié la cause et demandé explicitement la version v1beta."
+        },
+        {
+          "problem": "Des lèvres en avance sur la voix\n\nL'avatar commençait à parler avant que le son ne soit prêt.",
+          "solution": "L'animation démarre désormais avec la lecture réelle de l'audio."
+        }
+      ],
+      "lessons": [
+        "Une conversation vocale est plus fiable quand chaque étape est un état explicite.",
+        "Demander confirmation évite d'enregistrer un message mal compris.",
+        "Les contraintes de l'hébergement influencent les choix techniques dès le départ."
+      ],
+      "limits": [
+        "Le tableau de bord ne demande pas encore d'authentification.",
+        "Les quotas des offres gratuites limitent le nombre de visites par jour."
+      ],
+      "next": [
+        "Protéger l'accès au tableau de bord.",
+        "Notifier les occupants à chaque nouvelle visite.",
+        "Relier HOMEGATE à une sonnette connectée."
+      ],
+      "gallery": [
+        {
+          "caption": "Kora demande l'accord du visiteur avant de recueillir un message."
+        },
+        {
+          "caption": "Le tableau de bord des occupants (données de démonstration)."
+        }
+      ]
+    },
     "health-map": {
       "title": "HealthMap — Cartographie des acteurs et infrastructures de santé au Togo",
       "tagline": "Comment rendre les données de santé au Togo plus faciles à explorer, comparer et comprendre ?",
